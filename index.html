@@ -97,15 +97,14 @@ a{color:inherit;text-decoration:none}
   .sec{padding-top:52px;padding-bottom:52px}
   .intro{padding-top:72px;padding-bottom:112px}
   .cta{display:flex;align-items:center}
-  .proc-card{height:auto;min-height:0;align-self:stretch}
-  .proc-card__img{flex:0 0 auto;height:260px}
-  .proc-card__body{flex:0 0 auto;padding:28px 28px 28px;justify-content:flex-start}
-  .proc-card__step-r{margin:10px 0 14px}
-  .proc-card__title{font-size:18px;margin-bottom:12px}
-  .proc-card__desc{font-size:15px;line-height:1.6;flex:0 0 auto}
-  .proc{margin-top:22px;gap:24px}
+  .ops{margin-top:28px}
+  .ops-card{padding:26px 24px 28px}
+  .ops-card__title{font-size:24px}
+  .ops-card__list{margin-top:18px;gap:10px}
+  .ops-card__list li{font-size:13px}
   .proc-layout{margin-top:0}
   .proc-copy .sec__body{margin-top:14px}
+  .life{margin-top:28px}
   .tr__bignums{margin-top:44px;padding-bottom:0}
   .tr__bignums>div{padding:0 28px}
   .tr__bignums>div:first-child{padding-left:0}
@@ -222,20 +221,51 @@ a{color:inherit;text-decoration:none}
 .tr__res-n{font-family:var(--font-gar);font-size:34px;font-weight:500;color:var(--beige)}
 .tr__res-d{margin-top:12px;font-family:var(--font-body);font-size:12.5px;font-weight:300;color:rgba(217,241,255,.55);line-height:1.6}
 
-.proc-layout{margin-top:var(--gap-block)}
+.proc-layout{margin-top:0}
 #process{background:var(--white)}
-#process .sec__in{max-width:1200px}
-.proc-copy{max-width:720px}
-.proc-copy .sec__body{max-width:420px}
-.proc{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-card);margin-top:var(--gap-block)}
-.proc-card{height:auto;border-radius:2px;overflow:hidden;display:flex;flex-direction:column;background:var(--navy)}
-.proc-card__img{flex:0 0 auto;height:300px;overflow:hidden;background:linear-gradient(135deg,var(--navy-mid),var(--navy-deep))}
-.proc-card__img img{width:100%;height:100%;object-fit:cover;filter:saturate(.65) sepia(.08) brightness(1.05) contrast(.95)}
-.proc-card__body{flex:0 0 auto;padding:var(--proc-body-pad,32px) 32px var(--proc-body-pad,32px);display:flex;flex-direction:column;justify-content:flex-start}
-.proc-card__step{font-family:var(--font-gar);font-size:15px;color:rgba(217,241,255,.4);line-height:1}
-.proc-card__step-r{width:40px;height:.5px;background:rgba(217,241,255,.16);margin:14px 0 16px}
-.proc-card__title{font-family:var(--font-body);font-size:20px;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;line-height:1.25}
-.proc-card__desc{font-family:var(--font-body);font-size:16px;font-weight:300;color:rgba(217,241,255,.72);line-height:1.65;flex:0 0 auto;margin:0}
+#process .sec__in,#lifecycle .sec__in{max-width:1200px}
+.proc-copy,.life-copy{max-width:760px}
+.proc-copy .sec__body,.life-copy .sec__body{max-width:640px}
+.ops{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch;margin-top:36px}
+.ops-card{background:var(--navy);border-radius:2px;padding:28px 26px 32px;display:flex;flex-direction:column;min-width:0;transition:transform .25s ease,box-shadow .25s ease}
+.ops-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(28,33,58,.16)}
+.ops-card__num{font-family:var(--font-gar);font-size:15px;font-weight:500;color:var(--gold);letter-spacing:.06em;line-height:1}
+.ops-card__rule{width:36px;height:.5px;background:rgba(217,241,255,.22);margin:14px 0 16px}
+.ops-card__title{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--beige);line-height:1.2}
+.ops-card__title em{font-style:italic}
+.ops-card__list{list-style:none;margin-top:22px;display:grid;gap:12px}
+.ops-card__list li{font-family:var(--font-body);font-size:13.5px;font-weight:300;color:rgba(217,241,255,.72);line-height:1.55;padding-left:16px;position:relative}
+.ops-card__list li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:rgba(196,162,101,.85)}
+.ops-join{position:relative}
+.ops-join::before{content:'';position:absolute;top:50%;left:50%;width:8px;height:8px;border-right:1.5px solid var(--gold);border-top:1.5px solid var(--gold);transform:translate(-60%,-50%) rotate(45deg)}
+
+#lifecycle{background:var(--beige)}
+#lifecycle .sec__in{position:relative;z-index:1}
+.life-geo{position:absolute;left:42%;top:58%;transform:translate(-50%,-50%);width:640px;height:640px;pointer-events:none;z-index:0}
+.life-geo circle{fill:none;stroke:rgba(28,33,58,.12);stroke-width:.5}
+.life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.life-rail{display:none}
+.life-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.life-stage{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);color:var(--beige);font-family:var(--font-body);font-size:15px;font-weight:600;letter-spacing:.02em;line-height:1.3;padding:14px 12px;border-radius:2px;min-height:52px}
+.life-stage__arrow{display:none}
+.life-cell{background:var(--white);border:.5px solid var(--rule-light);border-radius:2px;padding:16px 16px 18px}
+.life-cell p{font-family:var(--font-body);font-size:15px;font-weight:300;line-height:1.5;color:var(--text-dark)}
+.life-cell--priority p{font-weight:500;color:var(--navy)}
+.life-cell--kpi{border-top:2px solid rgba(196,162,101,.75)}
+.life-cell--kpi p{font-weight:500;color:var(--navy);font-size:15px;letter-spacing:.01em}
+.life-k{display:block;font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.life-rail__spacer{min-height:52px}
+.life-rail__row{display:flex;align-items:center;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);line-height:1.35;padding-right:10px}
+@supports (grid-template-rows:subgrid){
+  @media(min-width:981px){
+    .life{grid-template-columns:168px repeat(4,minmax(0,1fr));column-gap:22px;row-gap:0}
+    .life-rail{display:grid}
+    .life-rail,.life-col{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:10px}
+    .life-cell{position:relative}
+    .life-k{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .life-col:not(:last-child) .life-stage__arrow{display:block;position:absolute;top:50%;right:-17px;width:8px;height:8px;border-right:1.5px solid var(--gold);border-top:1.5px solid var(--gold);transform:translateY(-50%) rotate(45deg);z-index:2}
+  }
+}
 
 .ind-copy{max-width:780px}
 .ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-card);margin-top:var(--gap-block);position:relative;z-index:1}
@@ -290,8 +320,10 @@ a{color:inherit;text-decoration:none}
 .footer{background:var(--navy-deep);padding:56px var(--pad-x) 0}
 .footer__in{max-width:var(--maxw);margin:0 auto}
 .footer__top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:.5px solid rgba(217,241,255,.1)}
-.footer__brand-name{font-family:var(--font-display);font-size:30px;font-weight:500;letter-spacing:.04em;color:var(--beige)}
-.footer__brand-tag{margin-top:16px;font-family:var(--font-body);font-size:13px;font-weight:300;color:rgba(217,241,255,.5);line-height:1.7;max-width:280px}
+.footer__brand{max-width:280px}
+.footer__logo{display:block;width:100%;line-height:0}
+.footer__logo img{display:block;width:100%;height:auto;object-fit:contain}
+.footer__brand-tag{margin-top:16px;font-family:var(--font-body);font-size:13px;font-weight:300;color:rgba(217,241,255,.5);line-height:1.7}
 .footer__col-h{font-family:var(--font-body);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:rgba(217,241,255,.4);margin-bottom:20px}
 .footer__link{display:block;font-family:var(--font-body);font-size:13px;font-weight:300;color:rgba(217,241,255,.7);margin-bottom:12px;transition:color .2s}
 .footer__link:hover{color:var(--beige)}
@@ -313,13 +345,9 @@ a{color:inherit;text-decoration:none}
   .proc-layout{margin-top:0}
   .proc-copy{max-width:860px}
   .proc-copy .sec__body{max-width:680px;line-height:1.6}
-  .proc{margin-top:20px;gap:24px}
-  .proc-card{height:auto;min-height:0;align-self:stretch}
-  .proc-card__img{flex:0 0 auto;height:260px}
-  .proc-card__body{flex:0 0 auto;padding:28px 28px 28px;justify-content:flex-start}
-  .proc-card__step-r{margin:10px 0 14px}
-  .proc-card__title{font-size:18px;margin-bottom:12px}
-  .proc-card__desc{font-size:15px;line-height:1.6;flex:0 0 auto}
+  .ops{margin-top:22px}
+  .ops-card__title{font-size:24px}
+  .ops-card__list li{font-size:13px}
   .tr__bignums{margin-top:44px;padding-bottom:0}
   .tr__bignums>div{padding:0 28px}
   .tr__bignums>div:first-child{padding-left:0}
@@ -347,12 +375,24 @@ a{color:inherit;text-decoration:none}
   .sec__hl{font-size:36px}
 }
 
+@media(max-width:980px){
+  .life{grid-template-columns:1fr 1fr}
+  .life-col{background:var(--white);border:.5px solid var(--rule-light);border-radius:2px;overflow:hidden;gap:0}
+  .life-stage{border-radius:0}
+  .life-cell{border:0;border-radius:0;border-top:.5px solid var(--rule-light)}
+  .life-cell--kpi{border-top:.5px solid var(--rule-light)}
+}
+@media(max-width:860px){
+  .ops{grid-template-columns:1fr}
+  .ops-join{height:28px}
+  .ops-join::before{transform:translate(-50%,-50%) rotate(135deg)}
+}
 @media(max-width:1240px){.sec__num{display:none}}
 @media(max-width:1024px){
   :root{--sec-pad:80px;--gap-block:40px}
   .tr__top{grid-template-columns:1fr;gap:24px}
   .tr__results{grid-template-columns:repeat(2,1fr)}
-  .proc,.svc-cards{grid-template-columns:repeat(3,1fr)}
+  .svc-cards{grid-template-columns:repeat(3,1fr)}
   .intro-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .intro-card{padding:24px 18px 52px}
   .intro-card__title{font-size:14px}
@@ -397,9 +437,24 @@ a{color:inherit;text-decoration:none}
   #track-record .sec__in{padding-top:48px;padding-bottom:48px}
   #track-record .tr__bignums{margin-top:32px}
   .tr__results{grid-template-columns:1fr}.tr__clients{gap:32px}
-  .proc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .proc::-webkit-scrollbar{display:none}
-  .proc-card{flex:0 0 80%;height:auto;min-height:0;scroll-snap-align:start;display:flex;flex-direction:column;--proc-body-pad:24px}.proc-card__img{height:220px}.proc-card__body{justify-content:flex-start;padding:24px}.proc-card__title{font-size:17px}.proc-card__desc{font-size:14px}
+  #process,#lifecycle{padding-top:36px;padding-bottom:36px}
+  .proc-copy .sec__body{margin-top:10px}
+  .ops{grid-template-columns:1fr;margin-top:16px}
+  .ops-card{padding:16px 16px 18px}
+  .ops-card__rule{margin:8px 0 10px}
+  .ops-card__title{font-size:22px}
+  .ops-card__list{margin-top:10px;gap:6px}
+  .ops-card__list li{font-size:13px;line-height:1.4}
+  .ops-join{height:16px}
+  .ops-join::before{transform:translate(-50%,-50%) rotate(135deg)}
+  .life{grid-template-columns:1fr;margin-top:16px;gap:18px}
+  .life-col{position:relative;background:var(--white);border:.5px solid var(--rule-light);border-radius:2px;overflow:visible;gap:0}
+  .life-stage{position:static;border-radius:0;font-size:14px;padding:10px 12px;min-height:0}
+  .life-cell{border:0;border-radius:0;border-top:.5px solid var(--rule-light);padding:10px 14px 11px}
+  .life-cell p,.life-cell--kpi p{font-size:14px;line-height:1.4}
+  .life-cell--kpi{border-top:.5px solid var(--rule-light)}
+  .life-k{display:block;font-size:11px;letter-spacing:.08em;margin-bottom:3px}
+  .life-col:not(:last-child) .life-stage__arrow{display:block;position:absolute;left:50%;bottom:-13px;width:7px;height:7px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateX(-50%) rotate(45deg);z-index:2}
   .svc-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-top:24px}
   .svc-cards::-webkit-scrollbar{display:none}
   .svc-card{flex:0 0 72%;scroll-snap-align:start}
@@ -408,7 +463,7 @@ a{color:inherit;text-decoration:none}
   .cta{padding:56px 24px}.cta__num{font-size:34px}.cta__h{font-size:26px}
   .ind-grid{grid-template-columns:1fr}
   .ind-card{min-height:auto}
-  .ind-geo{width:320px;opacity:.5}.cta-geo{width:320px;height:320px}
+  .ind-geo,.life-geo{width:320px;height:320px;opacity:.7}.cta-geo{width:320px;height:320px}
   .footer{padding:56px 24px 0}.footer__top{grid-template-columns:1fr;gap:32px}
   .footer__bottom{flex-direction:column;align-items:flex-start;gap:18px}
 }
@@ -528,22 +583,122 @@ a{color:inherit;text-decoration:none}
     <div class="proc-layout">
       <div class="proc-copy">
         <h2 class="sec__hl rv">How we operate</h2>
-        <p class="sec__body rv">We've built a system that covers every growth lever a portfolio company has. What's working, we scale. What isn't, we fix. What's missing, we build.</p>
+        <p class="sec__body rv">We audit the company against the thesis. We build the path from today to the outcome the hold requires. We run it, and we re-plan when the mandate changes.</p>
       </div>
-      <div class="proc">
-        <div class="proc-card rv">
-          <div class="proc-card__img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80&auto=format&fit=crop&h=500" alt="Analytics dashboard reviewed during a growth diagnostic" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="proc-card__body"><div class="proc-card__step">01</div><div class="proc-card__step-r"></div><div class="proc-card__title">Diagnose</div><div class="proc-card__desc">We spend the first two weeks inside the portco, mapping spend, customers, conversion, and reporting gaps. You get a clear picture of where growth is being left on the table and what to fix first.</div></div>
-        </div>
-        <div class="proc-card rv" style="transition-delay:.12s">
-          <div class="proc-card__img"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80&auto=format&fit=crop&h=500" alt="Strategy materials arranged for a growth plan" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="proc-card__body"><div class="proc-card__step">02</div><div class="proc-card__step-r"></div><div class="proc-card__title">Build</div><div class="proc-card__desc">We design the full growth system: paid media, creative, website fixes, email and SMS, and reporting. A complete plan built for your hold timeline, ready to execute.</div></div>
-        </div>
-        <div class="proc-card rv" style="transition-delay:.24s">
-          <div class="proc-card__img"><img src="https://images.unsplash.com/photo-1528329728619-2f6ab1a53237?w=800&q=80&auto=format&fit=crop&h=500" alt="Team reviewing growth performance in a working session" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="proc-card__body"><div class="proc-card__step">03</div><div class="proc-card__step-r"></div><div class="proc-card__title">Scale</div><div class="proc-card__desc">We run it: every channel, campaign, and optimization. One team with one number instead of five vendors and a spreadsheet. A growth engine that compounds quarter over quarter and holds up at exit.</div></div>
-        </div>
+      <div class="ops">
+        <article class="ops-card rv">
+          <div class="ops-card__num">01</div>
+          <div class="ops-card__rule"></div>
+          <h3 class="ops-card__title">Audit</h3>
+          <ul class="ops-card__list">
+            <li>Current KPIs, channels, unit economics</li>
+            <li>Competitor benchmarks</li>
+            <li>Your thesis, hold period, exit plan</li>
+          </ul>
+        </article>
+        <div class="ops-join" aria-hidden="true"></div>
+        <article class="ops-card rv" style="transition-delay:.12s">
+          <div class="ops-card__num">02</div>
+          <div class="ops-card__rule"></div>
+          <h3 class="ops-card__title">Custom <em>A-to-B</em> Plan</h3>
+          <ul class="ops-card__list">
+            <li>Target KPIs and expected outcome</li>
+            <li>Channel mix and sequencing</li>
+            <li>3–6 month roadmap to get there</li>
+          </ul>
+        </article>
+        <div class="ops-join" aria-hidden="true"></div>
+        <article class="ops-card rv" style="transition-delay:.24s">
+          <div class="ops-card__num">03</div>
+          <div class="ops-card__rule"></div>
+          <h3 class="ops-card__title">Execute &amp; Re-plan</h3>
+          <ul class="ops-card__list">
+            <li>Weekly reporting in PE terms</li>
+            <li>Quarterly re-audit against targets</li>
+            <li>Updated for add-ons, focus shifts, exit prep</li>
+          </ul>
+        </article>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--bg" id="lifecycle">
+  <svg class="life-geo" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="280" cy="280" r="275"/><circle cx="280" cy="280" r="205"/><circle cx="280" cy="280" r="135"/>
+    <circle cx="280" cy="280" r="5" fill="rgba(28,33,58,.08)" stroke="none"/>
+  </svg>
+  <div class="sec__in">
+    <div class="life-copy">
+      <h2 class="sec__hl rv">We tailor our services to your fund's lifecycle</h2>
+    </div>
+    <div class="life rv">
+      <div class="life-rail" aria-hidden="true">
+        <div class="life-rail__spacer"></div>
+        <div class="life-rail__row">Fund Priority</div>
+        <div class="life-rail__row">What Gradient Does</div>
+        <div class="life-rail__row">KPIs We Prioritize</div>
+      </div>
+      <article class="life-col">
+        <h3 class="life-stage">Pre-Acquisition<span class="life-stage__arrow" aria-hidden="true"></span></h3>
+        <div class="life-cell life-cell--priority">
+          <div class="life-k">Fund Priority</div>
+          <p>Validate the thesis and size the upside</p>
+        </div>
+        <div class="life-cell">
+          <div class="life-k">What Gradient Does</div>
+          <p>Determine the key demand drivers and size the marketing-led revenue opportunity</p>
+        </div>
+        <div class="life-cell life-cell--kpi">
+          <div class="life-k">KPIs We Prioritize</div>
+          <p>Revenue opportunity, CAC benchmarks</p>
+        </div>
+      </article>
+      <article class="life-col">
+        <h3 class="life-stage">First 100 Days<span class="life-stage__arrow" aria-hidden="true"></span></h3>
+        <div class="life-cell life-cell--priority">
+          <div class="life-k">Fund Priority</div>
+          <p>Stabilize, cut waste, secure quick wins</p>
+        </div>
+        <div class="life-cell">
+          <div class="life-k">What Gradient Does</div>
+          <p>Fuel marketing growth in the areas with real demand, and launch the channels that prove it</p>
+        </div>
+        <div class="life-cell life-cell--kpi">
+          <div class="life-k">KPIs We Prioritize</div>
+          <p>CAC, ROAS, payback period</p>
+        </div>
+      </article>
+      <article class="life-col">
+        <h3 class="life-stage">Value Creation<span class="life-stage__arrow" aria-hidden="true"></span></h3>
+        <div class="life-cell life-cell--priority">
+          <div class="life-k">Fund Priority</div>
+          <p>Grow revenue, then expand EBITDA</p>
+        </div>
+        <div class="life-cell">
+          <div class="life-k">What Gradient Does</div>
+          <p>Scale the creative, paid, and retention programs that compound revenue</p>
+        </div>
+        <div class="life-cell life-cell--kpi">
+          <div class="life-k">KPIs We Prioritize</div>
+          <p>Revenue growth, EBITDA margin, LTV:CAC</p>
+        </div>
+      </article>
+      <article class="life-col">
+        <h3 class="life-stage">Exit Prep</h3>
+        <div class="life-cell life-cell--priority">
+          <div class="life-k">Fund Priority</div>
+          <p>Show buyers accelerating growth; final value push</p>
+        </div>
+        <div class="life-cell">
+          <div class="life-k">What Gradient Does</div>
+          <p>A final, concentrated marketing spend push built to show buyers accelerating growth</p>
+        </div>
+        <div class="life-cell life-cell--kpi">
+          <div class="life-k">KPIs We Prioritize</div>
+          <p>Growth rate, retention, attributed revenue</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -572,7 +727,7 @@ a{color:inherit;text-decoration:none}
       </article>
       <article class="ind-card">
         <div class="ind-card__name">Industrials</div>
-        <h3 class="ind-card__client">US commercial shipbuilder</h3>
+        <h3 class="ind-card__client">Middle East commercial shipbuilder</h3>
         <ul class="ind-card__stats">
           <li>5× revenue growth in 12 months</li>
           <li>Zero to four active social channels</li>
@@ -638,7 +793,7 @@ a{color:inherit;text-decoration:none}
   <div class="footer__in">
     <div class="footer__top">
       <div class="footer__brand">
-        <div class="footer__brand-name">Gradient Strategy Group</div>
+        <a href="/" class="footer__logo" aria-label="Gradient Strategy Group"><img src="assets/logos/gradient/Gradient_Logo_White_Full.png" alt="" width="240" height="79" decoding="async"></a>
         <p class="footer__brand-tag">A growth partner for private capital firms and portfolio operators building more measurable digital engines.</p>
       </div>
       <div>
