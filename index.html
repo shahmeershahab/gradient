@@ -202,11 +202,13 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 <style>
 .clients{padding:52px 0 60px;background:#fff;border-block:1px solid var(--rule);overflow:hidden}
 .clients .lbl{text-align:center;margin:0 0 32px}
-.mq{display:flex;align-items:center;width:max-content;animation:mq 50s linear infinite}
-.clients:hover .mq{animation-play-state:paused}
-.mq img{height:clamp(34px,6vw,50px);width:auto;max-width:clamp(110px,20vw,160px);object-fit:contain;margin:0 clamp(26px,4vw,56px);filter:grayscale(1);opacity:.65;transition:filter .3s,opacity .3s}
+.mq{display:flex;width:max-content}
+.mq .grp{display:flex;align-items:center;flex:none;animation:mq 45s linear infinite;transform:translate3d(0,0,0)}
+.clients:hover .mq .grp{animation-play-state:paused}
+.mq img{display:block;flex:none;height:40px;width:auto;object-fit:contain;margin:0 clamp(20px,3.2vw,44px);filter:grayscale(1);opacity:.65;transition:filter .3s,opacity .3s}
 .mq img:hover{filter:none;opacity:1}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{to{transform:translate3d(-100%,0,0)}}
+@media (prefers-reduced-motion:reduce){.mq{width:auto;flex-wrap:wrap;justify-content:center}.mq .grp+.grp{display:none}.mq .grp{flex-wrap:wrap;justify-content:center;gap:16px 0}}
 </style>
 <section class="clients" aria-label="Clients"><div class="lbl">Brands that have grown with Gradient</div><div class="mq" id="mq"></div></section>
 
@@ -416,8 +418,10 @@ document.querySelectorAll('.lv').forEach((el,k)=>{el.style.transitionDelay=(k%3)
 
 /* ---------- CLIENT MARQUEE ---------- */
 const CL=['picture1','picture3','picture4','picture5','picture6','picture7','picture8','picture10','picture11','picture12','picture13','picture14','picture15','picture17','picture18'];
-const row=CL.map(c=>`<img src="assets/clients/${c}.png" alt="" loading="lazy">`).join('');
-$('mq').innerHTML=row+row;
+const row=CL.map(c=>`<img src="assets/clients/${c}.png" alt="" decoding="async">`).join('');
+$('mq').innerHTML=`<div class="grp">${row}</div><div class="grp" aria-hidden="true">${row}</div>`;
+const fitMq=()=>{const A=innerWidth<760?2600:4200;document.querySelectorAll('#mq img').forEach(im=>{const go=()=>{const r=im.naturalWidth/im.naturalHeight||2;let h=Math.sqrt(A/r);h=Math.max(22,Math.min(h,innerWidth<760?52:64));im.style.height=h+'px'};im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true})})};
+fitMq();addEventListener('resize',fitMq);
 
 /* ---------- CASE FAN ---------- */
 const CS=[
