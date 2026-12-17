@@ -1,315 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact - Gradient Strategy Group</title>
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/gradient/favicon.png">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/assets/logos/gradient/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --navy:#1C213A;--navy-mid:#2E3858;--navy-deep:#13172B;
-  --beige:#D9F1FF;--beige-warm:#C5E5FF;--white:#FFFFFF;
-  --text-dark:#1A1A1A;--text-muted:#6B6B6B;
-  --gold:#C4A265;--accent:#8B1A1A;
-  --rule-light:rgba(28,33,58,0.10);
-  --pad-x:48px;--sec-pad:96px;--maxw:1140px;
-  --font-display:'Playfair Display',Georgia,serif;
-  --font-body:'Inter',-apple-system,Helvetica,sans-serif;
-}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-body);color:var(--text-dark);background:var(--white);min-height:100vh;-webkit-font-smoothing:antialiased}
+:root{color-scheme:light;--navy:#1C213A;--navy-mid:#2E3858;--navy-deep:#13172B;--sky:#D9F1FF;--white:#FAFAF8;--ink:#1A1A1A;--mute:#6B6B6B;--gold:#C4A265;--rule:rgba(28,33,58,.14);--disp:'Playfair Display',Georgia,serif;--gar:'EB Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.6 Inter,-apple-system,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}
-.rv.vis{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
-
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad-x);height:60px;background:rgba(255,255,255,0.97);border-bottom:.5px solid var(--rule-light);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.nav__logo{display:flex;align-items:center;flex-shrink:0;line-height:0;transition:opacity .2s}
-.nav__logo:hover{opacity:.82}
-.nav__logo-img{height:45px;width:auto;max-width:min(330px,42vw);object-fit:contain}
-.nav__actions{display:flex;align-items:center;gap:28px}
-.nav__cta{font-family:var(--font-body);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.14em;position:relative;color:var(--navy);transition:color .2s;white-space:nowrap}
-.nav__cta::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:.5px;background:currentColor;transition:width .3s}
-.nav__cta:hover::after{width:100%}
-
-.page{padding:calc(60px + var(--sec-pad)) var(--pad-x) var(--sec-pad)}
-.contact__in{max-width:var(--maxw);margin:0 auto}
-.contact__head{text-align:center;margin-bottom:48px}
-.contact__h{font-family:var(--font-display);font-size:44px;font-weight:400;color:var(--navy);line-height:1.15}
-.contact__sub{margin-top:14px;font-family:var(--font-body);font-size:16px;font-weight:300;color:var(--text-muted);line-height:1.6}
-.contact__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
-.contact__form-card{background:var(--white);border:.5px solid var(--rule-light);border-radius:2px;padding:36px 32px}
-.contact__form-title{font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--navy);margin-bottom:28px}
-.contact__form{display:grid;gap:20px}
-.contact__field{display:grid;gap:8px}
-.contact__label{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--text-dark)}
-.contact__input,.contact__select,.contact__textarea{width:100%;font-family:var(--font-body);font-size:14px;font-weight:300;color:var(--text-dark);background:var(--white);border:.5px solid rgba(28,33,58,.14);border-radius:2px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
-.contact__input::placeholder,.contact__textarea::placeholder{color:rgba(107,107,107,.65)}
-.contact__input:focus,.contact__select:focus,.contact__textarea:focus{outline:none;border-color:var(--navy-mid);box-shadow:0 0 0 3px rgba(46,56,88,.1)}
-.contact__select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B6B6B' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;cursor:pointer}
-.contact__textarea{min-height:120px;resize:vertical;line-height:1.6}
-.contact__submit{margin-top:4px;padding:14px 28px;background:var(--navy);color:var(--beige);font-family:var(--font-body);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;border:none;border-radius:2px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
-.contact__submit:hover{background:var(--navy-mid);transform:translateY(-1px);box-shadow:0 6px 20px rgba(28,33,58,.18)}
-.contact__submit:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
-.contact__status{display:none;font-family:var(--font-body);font-size:13px;font-weight:400;line-height:1.5;padding:12px 14px;border-radius:2px}
-.contact__status.is-visible{display:block}
-.contact__status--success{color:#155724;background:#D4EDDA;border:.5px solid rgba(21,87,36,.18)}
-.contact__status--error{color:#721C24;background:#F8D7DA;border:.5px solid rgba(114,28,36,.18)}
-.contact__calendly{background:var(--white);border:.5px solid var(--rule-light);border-radius:2px;padding:36px 32px}
-.contact__calendly .calendly-inline-widget{width:100%;border-radius:2px;overflow:hidden}
-.contact__info-section{margin-top:48px;padding-top:48px;border-top:.5px solid var(--rule-light)}
-.contact__info-title{font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--navy);margin-bottom:28px}
-.contact__items{display:grid;gap:28px}
-.contact__items--row{grid-template-columns:repeat(3,1fr);gap:32px}
-.contact__item{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
-.contact__icon{width:40px;height:40px;border-radius:2px;background:var(--beige);border:.5px solid rgba(196,162,101,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.contact__icon svg{width:18px;height:18px;stroke:var(--navy);fill:none;stroke-width:1.5}
-.contact__item-lbl{font-family:var(--font-body);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:4px}
-.contact__item-val{font-family:var(--font-body);font-size:14px;font-weight:400;color:var(--text-dark);line-height:1.55}
-.contact__item-val a{transition:color .2s}
-.contact__item-val a:hover{color:var(--navy-mid)}
-
-.footer{background:var(--navy-deep);padding:56px var(--pad-x) 0;margin-top:var(--sec-pad)}
-.footer__in{max-width:var(--maxw);margin:0 auto}
-.footer__top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:.5px solid rgba(217,241,255,.1)}
-.footer__brand-name{font-family:var(--font-display);font-size:30px;font-weight:500;letter-spacing:.04em;color:var(--beige)}
-.footer__brand-tag{margin-top:16px;font-family:var(--font-body);font-size:13px;font-weight:300;color:rgba(217,241,255,.5);line-height:1.7;max-width:280px}
-.footer__col-h{font-family:var(--font-body);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:rgba(217,241,255,.4);margin-bottom:20px}
-.footer__link{display:block;font-family:var(--font-body);font-size:13px;font-weight:300;color:rgba(217,241,255,.7);margin-bottom:12px;transition:color .2s}
-.footer__link:hover{color:var(--beige)}
-.footer__bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:28px 0}
-.footer__copy{font-family:var(--font-body);font-size:11px;font-weight:300;color:rgba(217,241,255,.35)}
-.footer__legal{display:flex;gap:24px;flex-wrap:wrap}
-.footer__legal span{font-family:var(--font-body);font-size:11px;font-weight:300;color:rgba(217,241,255,.45)}
-.footer__social{display:flex;gap:16px}
-.footer__social a{width:32px;height:32px;border:.5px solid rgba(217,241,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
-.footer__social a:hover{border-color:var(--gold);background:rgba(196,162,101,.12)}
-.footer__social svg{width:14px;height:14px;fill:rgba(217,241,255,.7)}
-
-@media(max-width:1024px){
-  .footer__top{grid-template-columns:1fr 1fr;gap:32px}
-  .footer__brand{grid-column:1 / -1}
-}
-@media(max-width:768px){
-  :root{--pad-x:24px;--sec-pad:64px}
-  .nav{padding:0 24px;height:52px}.nav__logo-img{height:36px;max-width:min(270px,52vw)}.nav__cta{font-size:9px}.nav__actions{gap:18px}
-  .page{padding-top:calc(52px + 64px)}
-  .contact__h{font-size:32px}
-  .contact__sub{font-size:14px}
-  .contact__grid{grid-template-columns:1fr;gap:32px}
-  .contact__form-card,.contact__calendly{padding:28px 22px}
-  .contact__calendly .calendly-inline-widget{min-height:620px!important;height:620px!important}
-  .contact__info-section{margin-top:32px;padding-top:32px}
-  .contact__items--row{grid-template-columns:1fr}
-  .footer{padding:56px 24px 0;margin-top:64px}
-  .footer__top{grid-template-columns:1fr;gap:32px}
-  .footer__bottom{flex-direction:column;align-items:flex-start;gap:18px}
-}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,250,248,.97);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;height:76px;max-width:none}
+nav img{height:44px;display:block}
+nav .back{margin-left:auto;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);border-bottom:1px solid currentColor;padding-bottom:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<nav><div class="wrap"><a href="/" aria-label="Gradient Strategy Group home"><img src="/assets/logos/gradient-navy-full.png" alt="Gradient Strategy Group"></a><a class="back" href="/">← Back to home</a></div></nav>
 
-<nav class="nav">
-  <a href="/" class="nav__logo" aria-label="Gradient Strategy Group">
-    <img class="nav__logo-img" src="../assets/logos/gradient/Gradient_Logo_Black_Full.png" alt="" width="330" height="45" decoding="async">
-  </a>
-  <div class="nav__actions">
-    <a href="/#casestudies" class="nav__cta">Case Studies</a>
-    <a href="/" class="nav__cta">Back to home</a>
-  </div>
-</nav>
+<style>
+.top{background:var(--navy-deep);color:#fff;padding:clamp(70px,9vw,120px) 0 clamp(60px,7vw,90px)}
+.top .lbl{color:var(--sky);opacity:.8}
+.top h1{font-family:var(--disp);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1.05;margin:14px 0 18px}
+.top h1 em{color:var(--sky)}
+.top p{font-family:var(--gar);font-size:clamp(20px,1.8vw,24px);color:#d4dbe6;max-width:44ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(40px,6vw,96px);padding:clamp(64px,8vw,104px) 0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2{font-family:var(--disp);font-weight:400;font-size:32px;color:var(--navy);margin:0 0 28px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld.w{grid-column:1/-1}
+label{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+label i{font-style:normal;color:var(--gold)}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(28,33,58,.3);padding:10px 0;border-radius:0;transition:border-color .2s}
+input:focus,textarea:focus{outline:0;border-bottom:2px solid var(--navy)}
+textarea{min-height:140px;resize:vertical}
+::placeholder{color:#9a9fab}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+button{font:500 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:50px;padding:0 32px;background:var(--navy);color:#fff;border:1px solid var(--navy);cursor:pointer;transition:background .25s,color .25s}
+button:hover{background:transparent;color:var(--navy)}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#status{font-size:15px}
+#status.ok{color:#1f6b45}#status.err{color:#8B1A1A}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+aside{border-left:1px solid var(--rule);padding-left:clamp(24px,4vw,48px)}
+@media(max-width:860px){aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:40px}}
+aside .blk{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--rule)}
+aside .blk:last-child{border-bottom:0}
+aside .lbl{color:var(--gold);margin-bottom:10px}
+aside a.em{font-family:var(--disp);font-size:22px;color:var(--navy);border-bottom:1px solid var(--rule)}
+aside ol{margin:0;padding:0 0 0 20px;color:#40465a;font-size:15px}
+aside li{margin:8px 0}
+aside p{margin:0;color:#40465a;font-size:15px}
+footer{background:var(--navy-deep);color:#9aa3b8;padding:12px 0 28px;font-size:13px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="lbl">Contact us</div>
+  <h1>Let's talk about <em>your portfolio.</em></h1>
+  <p>Tell us where growth has stalled, or where you think it could go. We'll come back to you shortly.</p>
+</div></header>
 
-<main class="page">
-  <div class="contact__in">
-    <header class="contact__head rv">
-      <h1 class="contact__h">Get In Touch</h1>
-      <p class="contact__sub">Let's discuss how we can help grow your portfolio companies.</p>
-    </header>
-    <div class="contact__grid">
-      <div class="contact__form-card rv">
-        <h2 class="contact__form-title">Send us a message</h2>
-        <form class="contact__form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="ce5d70ed-7e48-40e3-a53f-97ba937a2532">
-          <input type="hidden" name="subject" value="New contact form submission - Gradient Strategy Group">
-          <input type="hidden" name="from_name" value="Gradient Strategy Group">
-          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-          <div class="contact__field">
-            <label class="contact__label" for="contactName">Your Name</label>
-            <input class="contact__input" type="text" id="contactName" name="name" placeholder="John Doe" required>
-          </div>
-          <div class="contact__field">
-            <label class="contact__label" for="contactEmail">Email Address</label>
-            <input class="contact__input" type="email" id="contactEmail" name="email" placeholder="your@email.com" required>
-          </div>
-          <div class="contact__field">
-            <label class="contact__label" for="contactFirm">Firm Name</label>
-            <input class="contact__input" type="text" id="contactFirm" name="firm" placeholder="Your firm name">
-          </div>
-          <div class="contact__field">
-            <label class="contact__label" for="contactIndustries">Target Industries</label>
-            <input class="contact__input" type="text" id="contactIndustries" name="industries" placeholder="e.g. Healthcare, Consumer, Technology">
-          </div>
-          <div class="contact__field">
-            <label class="contact__label" for="contactSubject">Subject</label>
-            <input class="contact__input" type="text" id="contactSubject" name="inquiry_subject" placeholder="How can we help?">
-          </div>
-          <div class="contact__field">
-            <label class="contact__label" for="contactMessage">Message</label>
-            <textarea class="contact__textarea" id="contactMessage" name="message" placeholder="Tell us what you need..." required></textarea>
-          </div>
-          <div class="contact__status" id="contactStatus" role="status" aria-live="polite"></div>
-          <button type="submit" class="contact__submit">Send Message</button>
-        </form>
-      </div>
-      <div class="contact__calendly rv" style="transition-delay:.12s">
-        <h2 class="contact__form-title">Schedule a call</h2>
-        <div class="calendly-inline-widget" data-url="https://calendly.com/luka-gradientstrategygroup/30min" style="min-width:320px;height:700px;"></div>
-      </div>
-    </div>
-    <section class="contact__info-section rv">
-      <h2 class="contact__info-title">Contact Information</h2>
-      <div class="contact__items contact__items--row">
-        <div class="contact__item">
-          <div class="contact__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-          </div>
-          <div>
-            <div class="contact__item-lbl">Phone</div>
-            <div class="contact__item-val"><a href="tel:+16479094005">647-909-4005</a></div>
-          </div>
-        </div>
-        <div class="contact__item">
-          <div class="contact__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
-          </div>
-          <div>
-            <div class="contact__item-lbl">Email</div>
-            <div class="contact__item-val"><a href="mailto:info@gradientstrategygroup.com">info@gradientstrategygroup.com</a></div>
-          </div>
-        </div>
-        <div class="contact__item">
-          <div class="contact__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          </div>
-          <div>
-            <div class="contact__item-lbl">Location</div>
-            <div class="contact__item-val">197 Yonge St, Suite 201<br>Toronto, ON</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+<main class="wrap grid">
+  <section>
+    <h2>Send us a message</h2>
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="ce5d70ed-7e48-40e3-a53f-97ba937a2532">
+      <input type="hidden" name="subject" value="New contact form submission - Gradient Strategy Group">
+      <input type="hidden" name="from_name" value="Gradient Strategy Group">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="fld"><label for="contactName">Your name <i>*</i></label><input type="text" id="contactName" name="name" placeholder="Jane Smith" autocomplete="name" required></div>
+      <div class="fld"><label for="contactEmail">Email address <i>*</i></label><input type="email" id="contactEmail" name="email" placeholder="you@firm.com" autocomplete="email" required></div>
+      <div class="fld"><label for="contactFirm">Firm name</label><input type="text" id="contactFirm" name="firm" placeholder="Your firm" autocomplete="organization"></div>
+      <div class="fld"><label for="contactIndustries">Target industries</label><input type="text" id="contactIndustries" name="industries" placeholder="e.g. Healthcare, Consumer, Technology"></div>
+      <div class="fld w"><label for="contactSubject">Subject</label><input type="text" id="contactSubject" name="inquiry_subject" placeholder="How can we help?"></div>
+      <div class="fld w"><label for="contactMessage">Message <i>*</i></label><textarea id="contactMessage" name="message" placeholder="Tell us about the company, the thesis, and what you need." required></textarea></div>
+      <div class="row"><button type="submit" id="send">Send message</button><div id="status" role="status" aria-live="polite"></div></div>
+    </form>
+  </section>
+  <aside>
+    <div class="blk"><div class="lbl">Email</div><a class="em" href="mailto:info@gradientstrategygroup.com">info@gradientstrategygroup.com</a></div>
+    <div class="blk"><div class="lbl">What happens next</div><ol><li>We review your note and reply.</li><li>A short call on the company, the thesis and the hold period.</li><li>A short written view on where the growth is and how we would capture it.</li></ol></div>
+    <div class="blk"><div class="lbl">Where we work</div><p>Based in Toronto, working with portfolio companies across North America and the Middle East.</p></div>
+  </aside>
 </main>
-
-<footer class="footer">
-  <div class="footer__in">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <div class="footer__brand-name">Gradient Strategy Group</div>
-        <p class="footer__brand-tag">A growth partner for private capital firms and portfolio operators building more measurable digital engines.</p>
-      </div>
-      <div>
-        <div class="footer__col-h">Company</div>
-        <a class="footer__link" href="/#who">Who We Are</a>
-        <a class="footer__link" href="/#process">How We Operate</a>
-        <a class="footer__link" href="/#casestudies">Industries</a>
-        <a class="footer__link" href="/contact">Contact</a>
-      </div>
-      <div>
-        <div class="footer__col-h">Services</div>
-        <a class="footer__link" href="/#process">Paid Advertising</a>
-        <a class="footer__link" href="/#process">Lead Generation</a>
-        <a class="footer__link" href="/#process">Email &amp; SMS</a>
-        <a class="footer__link" href="/#process">CRO &amp; Web</a>
-        <a class="footer__link" href="/#process">Content</a>
-      </div>
-      <div>
-        <div class="footer__col-h">Connect</div>
-        <a class="footer__link" href="mailto:info@gradientstrategygroup.com">info@gradientstrategygroup.com</a>
-        <a class="footer__link" href="/contact">Start a conversation</a>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <div class="footer__copy">© 2026 Gradient Strategy Group. All rights reserved.</div>
-      <div class="footer__legal"><span>Privacy Policy</span><span>Terms of Use</span></div>
-      <div class="footer__social">
-        <a href="mailto:info@gradientstrategygroup.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.5L4 7v11h16V7l-8 5.5zM4.6 6l7.4 5 7.4-5H4.6z"/></svg></a>
-      </div>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap"><style>
+.ci{grid-column:1/-1;border-top:1px solid rgba(217,241,255,.16);padding:28px 0 4px;margin-top:8px}
+.ci .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.ci .it{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.ci .ib{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(217,241,255,.25);color:#D9F1FF}
+.ci svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ci .k{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a93a8;margin:0 0 2px}
+.ci .v{display:block;font-size:14px;line-height:1.5;color:#e3e8f1;overflow-wrap:anywhere;margin:0}
+.ci a.v:hover{color:#fff;text-decoration:underline}
+@media(max-width:760px){.ci .row3{grid-template-columns:minmax(0,1fr)}}
+</style><div class="ci" aria-label="Contact information"><div class="row3">
+    <div class="it"><div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></div><div><div class="k">Phone</div><a class="v" href="tel:+16479094005">647-909-4005</a></div></div>
+    <div class="it"><div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></div><div><div class="k">Email</div><a class="v" href="mailto:info@gradientstrategygroup.com">info@gradientstrategygroup.com</a></div></div>
+    <div class="it"><div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg></div><div><div class="k">Location</div><div class="v">197 Yonge St, Suite 201<br>Toronto, ON</div></div></div>
+  </div></div><div style="margin-top:24px">© 2026 Gradient Strategy Group. All rights reserved.</div></div></footer>
 
 <script>
-(function(){
-  'use strict';
-  var reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(!reduced){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}
-      });
-    },{threshold:.15});
-    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-  } else {
-    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('vis')});
-  }
-  var contactForm=document.getElementById('contactForm');
-  var contactStatus=document.getElementById('contactStatus');
-  if(contactForm){
-    contactForm.addEventListener('submit',function(e){
-      e.preventDefault();
-      var submitButton=contactForm.querySelector('.contact__submit');
-      var formData=new FormData(contactForm);
-
-      if(contactStatus){
-        contactStatus.className='contact__status';
-        contactStatus.textContent='';
-      }
-      if(submitButton){
-        submitButton.disabled=true;
-        submitButton.textContent='Sending...';
-      }
-
-      fetch(contactForm.action,{
-        method:'POST',
-        body:formData,
-        headers:{'Accept':'application/json'}
-      })
-      .then(function(response){return response.json()})
-      .then(function(data){
-        if(data.success){
-          contactForm.reset();
-          if(contactStatus){
-            contactStatus.textContent='Thanks for reaching out. We will get back to you shortly.';
-            contactStatus.className='contact__status contact__status--success is-visible';
-          }
-          return;
-        }
-        throw new Error(data.message || 'Unable to send message.');
-      })
-      .catch(function(){
-        if(contactStatus){
-          contactStatus.textContent='Sorry, something went wrong. Please email us directly at info@gradientstrategygroup.com.';
-          contactStatus.className='contact__status contact__status--error is-visible';
-        }
-      })
-      .finally(function(){
-        if(submitButton){
-          submitButton.disabled=false;
-          submitButton.textContent='Send Message';
-        }
-      });
-    });
-  }
-})();
+{
+const f=document.getElementById('contactForm'),st=document.getElementById('status'),b=document.getElementById('send');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();st.className='';st.textContent='';
+  if(!f.checkValidity()){st.className='err';st.textContent='Please fill in your name, a valid email and a message.';f.reportValidity();return}
+  b.disabled=true;b.textContent='Sending…';
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    const d=await r.json();if(!d.success)throw 0;
+    f.reset();st.className='ok';st.textContent='Thanks for reaching out. We will get back to you shortly.';
+  }catch(_){st.className='err';st.textContent='Sorry, something went wrong. Please email us at info@gradientstrategygroup.com.'}
+  finally{b.disabled=false;b.textContent='Send message'}
+});
+}
 </script>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>
