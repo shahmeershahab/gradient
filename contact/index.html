@@ -11,10 +11,10 @@
 <style>
 :root{color-scheme:light;--navy:#1C213A;--navy-mid:#2E3858;--navy-deep:#13172B;--sky:#D9F1FF;--white:#FAFAF8;--ink:#1A1A1A;--mute:#6B6B6B;--gold:#C4A265;--rule:rgba(28,33,58,.14);--disp:'Playfair Display',Georgia,serif;--gar:'EB Garamond',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--white);color:var(--ink);font:16px/1.6 Inter,-apple-system,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--navy-deep);color:#fff;font:16px/1.6 Inter,-apple-system,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
-.lbl{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 nav{position:sticky;top:0;z-index:10;background:rgba(250,250,248,.97);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;align-items:center;height:76px;max-width:none}
 nav img{height:44px;display:block}
@@ -26,71 +26,95 @@ nav .back{margin-left:auto;font-size:12px;font-weight:500;letter-spacing:.14em;t
 <nav><div class="wrap"><a href="/" aria-label="Gradient Strategy Group home"><img src="/assets/logos/gradient-navy-full.png" alt="Gradient Strategy Group"></a><a class="back" href="/">← Back to home</a></div></nav>
 
 <style>
-.top{background:var(--navy-deep);color:#fff;padding:clamp(70px,9vw,120px) 0 clamp(60px,7vw,90px)}
-.top .lbl{color:var(--sky);opacity:.8}
-.top h1{font-family:var(--disp);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1.05;margin:14px 0 18px}
-.top h1 em{color:var(--sky)}
-.top p{font-family:var(--gar);font-size:clamp(20px,1.8vw,24px);color:#d4dbe6;max-width:44ch;margin:0}
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(40px,6vw,96px);padding:clamp(64px,8vw,104px) 0}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-h2{font-family:var(--disp);font-weight:400;font-size:32px;color:var(--navy);margin:0 0 28px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
-.fld{display:flex;flex-direction:column;gap:8px}
-.fld.w{grid-column:1/-1}
-label{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
-label i{font-style:normal;color:var(--gold)}
-input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(28,33,58,.3);padding:10px 0;border-radius:0;transition:border-color .2s}
-input:focus,textarea:focus{outline:0;border-bottom:2px solid var(--navy)}
-textarea{min-height:140px;resize:vertical}
-::placeholder{color:#9a9fab}
-.row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
-button{font:500 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:50px;padding:0 32px;background:var(--navy);color:#fff;border:1px solid var(--navy);cursor:pointer;transition:background .25s,color .25s}
-button:hover{background:transparent;color:var(--navy)}
-button:disabled{opacity:.6;cursor:wait}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#status{font-size:15px}
-#status.ok{color:#1f6b45}#status.err{color:#8B1A1A}
-@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
-aside{border-left:1px solid var(--rule);padding-left:clamp(24px,4vw,48px)}
-@media(max-width:860px){aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:40px}}
-aside .blk{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--rule)}
-aside .blk:last-child{border-bottom:0}
-aside .lbl{color:var(--gold);margin-bottom:10px}
-aside a.em{font-family:var(--disp);font-size:22px;color:var(--navy);border-bottom:1px solid var(--rule)}
-aside ol{margin:0;padding:0 0 0 20px;color:#40465a;font-size:15px}
-aside li{margin:8px 0}
-aside p{margin:0;color:#40465a;font-size:15px}
-footer{background:var(--navy-deep);color:#9aa3b8;padding:12px 0 28px;font-size:13px}
+.flow{position:relative;min-height:calc(100svh - 76px);display:flex;align-items:center;overflow:hidden;padding:clamp(40px,6vh,72px) 0}
+.flow::before{content:"";position:absolute;top:0;right:0;bottom:0;width:55%;background:url(/assets/hero-waves.webp) center/cover no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
+.flow .wrap{position:relative;width:100%;max-width:1060px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:22px;min-height:24px}
+.top .lbl{color:var(--sky);opacity:.85}
+.bar{display:flex;gap:6px;margin-left:auto}
+.bar i{display:block;width:44px;height:3px;border-radius:3px;background:rgba(217,241,255,.2);transition:background .4s}
+.bar i.on{background:var(--sky)}
+.bk{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#c6d0e0;font:500 13px Inter,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+.bk svg{width:16px;height:16px}
+.bk:hover{color:#fff}
+.bk[hidden]{display:none}
+.step{display:none}
+.step.on{display:block;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0 0 28px;color:#fff;font-size:clamp(30px,4.2vw,52px)}
+h1 em,h2 em{color:var(--sky)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px}
+.op{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px;min-height:104px;text-align:left;background:rgba(46,56,88,.45);border:1px solid rgba(217,241,255,.2);border-radius:14px;color:#fff;font:500 15px/1.3 Inter,sans-serif;cursor:pointer;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;backdrop-filter:blur(4px)}
+.op svg{width:22px;height:22px;fill:none;stroke:var(--sky);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.op:hover,.op:focus-visible{transform:translateY(-3px);border-color:rgba(217,241,255,.6);background:rgba(46,56,88,.75);box-shadow:0 0 34px rgba(217,241,255,.14);outline:0}
+.op.sel{border-color:var(--sky);background:rgba(217,241,255,.14)}
+.opts.three .op{min-height:120px;font-size:17px}
+@media(max-width:860px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.op{min-height:88px;padding:14px;font-size:14px}.opts.three{grid-template-columns:minmax(0,1fr)}.opts.three .op{min-height:0;flex-direction:row;align-items:center}}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.ans{grid-template-columns:minmax(0,1fr)}}
+.proof{background:rgba(46,56,88,.45);border:1px solid rgba(217,241,255,.22);border-radius:18px;padding:28px;box-shadow:0 0 50px rgba(217,241,255,.08)}
+.proof .lbl{color:var(--gold)}
+.proof b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.5vw,68px);line-height:1;margin:14px 0 8px;text-shadow:0 0 28px rgba(217,241,255,.35)}
+.proof .cap{color:#d4dbe6;font-size:15px;margin:0 0 18px}
+.proof ul{margin:0;padding:16px 0 0 18px;border-top:1px solid rgba(217,241,255,.16);color:#c6d0e0;font-size:14px}
+.proof li{margin:6px 0}.proof li::marker{color:var(--gold)}
+.ask h2{font-size:clamp(26px,3vw,38px);margin-bottom:22px}
+.ask form{display:flex;flex-wrap:wrap;gap:10px}
+.ask input[type=email]{flex:1 1 240px;min-height:54px;padding:0 18px;font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:2px solid transparent;border-radius:10px}
+.ask input[type=email]:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 4px rgba(217,241,255,.25)}
+.ask button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border:0;border-radius:10px;background:var(--sky);color:var(--navy);font:600 15px Inter,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ask button:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(217,241,255,.45)}
+.ask button:disabled{opacity:.6;cursor:wait;transform:none}
+.ask button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask .note{color:#aab5c8;font-size:14px;margin:14px 0 0}
+.ask .err{color:#ffb4b4;font-size:14px;margin:10px 0 0;min-height:1px}
+.done{text-align:center;max-width:640px;margin:0 auto}
+.done .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:var(--sky);color:var(--navy);box-shadow:0 0 50px rgba(217,241,255,.45)}
+.done .tick svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.done p{font-family:var(--gar);font-size:21px;color:#d4dbe6;margin:0 0 28px}
+.done a{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border:1px solid rgba(217,241,255,.5);font:500 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.done a:hover{background:rgba(217,241,255,.1)}
 </style>
-<header class="top"><div class="wrap">
-  <div class="lbl">Contact us</div>
-  <h1>Let's talk about <em>your portfolio.</em></h1>
-  <p>Tell us where growth has stalled, or where you think it could go. We'll come back to you shortly.</p>
-</div></header>
+<main class="flow"><div class="wrap">
+  <div class="top"><button class="bk" id="back" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>Back</button><span class="lbl" id="stepLbl">Step 1 of 3</span><div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
 
-<main class="wrap grid">
-  <section>
-    <h2>Send us a message</h2>
-    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <input type="hidden" name="access_key" value="ce5d70ed-7e48-40e3-a53f-97ba937a2532">
-      <input type="hidden" name="subject" value="New contact form submission - Gradient Strategy Group">
-      <input type="hidden" name="from_name" value="Gradient Strategy Group">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-      <div class="fld"><label for="contactName">Your name <i>*</i></label><input type="text" id="contactName" name="name" placeholder="Jane Smith" autocomplete="name" required></div>
-      <div class="fld"><label for="contactEmail">Email address <i>*</i></label><input type="email" id="contactEmail" name="email" placeholder="you@firm.com" autocomplete="email" required></div>
-      <div class="fld"><label for="contactFirm">Firm name</label><input type="text" id="contactFirm" name="firm" placeholder="Your firm" autocomplete="organization"></div>
-      <div class="fld"><label for="contactIndustries">Target industries</label><input type="text" id="contactIndustries" name="industries" placeholder="e.g. Healthcare, Consumer, Technology"></div>
-      <div class="fld w"><label for="contactSubject">Subject</label><input type="text" id="contactSubject" name="inquiry_subject" placeholder="How can we help?"></div>
-      <div class="fld w"><label for="contactMessage">Message <i>*</i></label><textarea id="contactMessage" name="message" placeholder="Tell us about the company, the thesis, and what you need." required></textarea></div>
-      <div class="row"><button type="submit" id="send">Send message</button><div id="status" role="status" aria-live="polite"></div></div>
-    </form>
+  <section class="step on" id="s1" aria-labelledby="q1">
+    <h1 id="q1">What's the biggest challenge holding your <em>business back?</em></h1>
+    <div class="opts" id="o1"></div>
   </section>
-  <aside>
-    <div class="blk"><div class="lbl">Email</div><a class="em" href="mailto:info@gradientstrategygroup.com">info@gradientstrategygroup.com</a></div>
-    <div class="blk"><div class="lbl">What happens next</div><ol><li>We review your note and reply.</li><li>A short call on the company, the thesis and the hold period.</li><li>A short written view on where the growth is and how we would capture it.</li></ol></div>
-    <div class="blk"><div class="lbl">Where we work</div><p>Based in Toronto, working with portfolio companies across North America and the Middle East.</p></div>
-  </aside>
-</main>
+
+  <section class="step" id="s2" aria-labelledby="q2">
+    <h2 id="q2">Who are you?</h2>
+    <div class="opts three" id="o2"></div>
+  </section>
+
+  <section class="step" id="s3" aria-labelledby="q3">
+    <div class="ans">
+      <div class="proof" id="proof"></div>
+      <div class="ask">
+        <h2 id="q3">Where should we send an initial plan to <em id="blank">get you more leads</em>?</h2>
+        <form id="leadForm" novalidate>
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <label for="email" style="position:absolute;left:-9999px">Work email</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <button type="submit" id="send">Send my plan<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button>
+        </form>
+        <div class="err" id="err" role="alert"></div>
+        <p class="note">We'll get back to you as soon as possible with a full breakdown.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="s4" aria-live="polite">
+    <div class="done"><div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></div>
+      <h2>Got it. Your plan is <em>on its way.</em></h2>
+      <p>We'll get back to you as soon as possible with a full breakdown of how we'd <span id="blank2">get you more leads</span>.</p>
+      <a href="/#work">See our work</a></div>
+  </section>
+</div></main>
+
+<style>footer{background:var(--navy-deep);color:#9aa3b8;padding:12px 0 28px;font-size:13px;border-top:1px solid rgba(217,241,255,.12)}</style>
 <footer><div class="wrap"><style>
 .ci{grid-column:1/-1;border-top:1px solid rgba(217,241,255,.16);padding:28px 0 4px;margin-top:8px}
 .ci .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
@@ -109,17 +133,54 @@ footer{background:var(--navy-deep);color:#9aa3b8;padding:12px 0 28px;font-size:1
 
 <script>
 {
-const f=document.getElementById('contactForm'),st=document.getElementById('status'),b=document.getElementById('send');
-f.addEventListener('submit',async e=>{
-  e.preventDefault();st.className='';st.textContent='';
-  if(!f.checkValidity()){st.className='err';st.textContent='Please fill in your name, a valid email and a message.';f.reportValidity();return}
-  b.disabled=true;b.textContent='Sending…';
-  try{
-    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-    const d=await r.json();if(!d.success)throw 0;
-    f.reset();st.className='ok';st.textContent='Thanks for reaching out. We will get back to you shortly.';
-  }catch(_){st.className='err';st.textContent='Sorry, something went wrong. Please email us at info@gradientstrategygroup.com.'}
-  finally{b.disabled=false;b.textContent='Send message'}
+const I={"user-plus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "circle-dollar-sign": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 18V6\" />", "message-circle-off": "<path d=\"M20.5 14.9A9 9 0 0 0 9.1 3.5\" /> <path d=\"m2 2 20 20\" /> <path d=\"M5.6 5.6C3 8.3 2.2 12.5 4 16l-2 6 6-2c3.4 1.8 7.6 1.1 10.3-1.7\" />", "thumbs-up": "<path d=\"M7 10v12\" /> <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\" />", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />", "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />", "ellipsis": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />"};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const $=id=>document.getElementById(id);
+const CH=[
+ {k:'leads',l:'Not enough leads',i:'user-plus',op:'get you more leads',fd:'get your portfolio companies more leads',p:['10,000+','Qualified leads generated for clients',['HVAC company: leads from 22 to 300 a month, cost per lead down from $91 to $40','Roofing contractor: 1,180+ leads in 14 days']]},
+ {k:'google',l:'Not showing up on Google',i:'search',op:'get you found on Google',fd:'get your portfolio companies found on Google',p:'SEARCH'},
+ {k:'ai',l:'Not showing up in AI search',i:'sparkles',op:'get you found in AI search',fd:'get your portfolio companies found in AI search',p:'SEARCH'},
+ {k:'ads',l:'Ads cost too much',i:'circle-dollar-sign',op:'cut your ad costs',fd:'cut ad costs across your portfolio',p:['0.5x → 7.2x','Return on ad spend for an HVAC company',['$10M+ in ad spend managed at a 3–4x average return','Roofing contractor: cost per lead cut from $66 to $2.34']]},
+ {k:'replies',l:'No one replies to emails or messages',i:'message-circle-off',op:'get your emails and messages answered',fd:'get your portfolio’s emails and messages answered',p:['23% → 40%','Booking rate for an HVAC company, with plan churn down from 22% to 13%',['28% of client revenue driven by email and SMS flows','Digital health company: $0 → $50K MRR in 6 months']]},
+ {k:'social',l:'Social isn’t driving revenue',i:'thumbs-up',op:'turn your social into revenue',fd:'turn your portfolio’s social into revenue',p:['10B+','Views generated for clients',['Skincare brand: $0 → $400K a month in 2 months','Commercial shipbuilder: 5× revenue in 12 months']]},
+ {k:'all',l:'All of the above',i:'layers',op:'fix every channel at once',fd:'fix every channel across your portfolio',p:['$75M+','Revenue created for clients',['10B+ views generated','3–4x average return on ad spend']]},
+ {k:'unsure',l:'Not sure',i:'circle-help',op:'find where you’re losing growth',fd:'find where your portfolio is losing growth',p:['2–3','Places most companies are losing growth. We’ll find yours.',['$75M+ revenue created for clients','3–4x average return on ad spend']]}
+];
+const SEARCH=['+41%','Branded search volume for an HVAC company in 6 months',['Dental clinic: top search result in 6 months, +15% patient volume','Home services company: top local search result, 20% year-over-year growth']];
+const WHO=[{k:'operator',l:'Operating company',i:'building-2'},{k:'fund',l:'PE / VC fund',i:'landmark'},{k:'other',l:'Other',i:'ellipsis'}];
+const st={c:null,w:null,step:1};
+$('o1').innerHTML=CH.map((c,n)=>`<button type="button" class="op" data-n="${n}">${svg(c.i)}<span>${c.l}</span></button>`).join('');
+$('o2').innerHTML=WHO.map((w,n)=>`<button type="button" class="op" data-n="${n}">${svg(w.i)}<span>${w.l}</span></button>`).join('');
+const bars=[...document.querySelectorAll('.bar i')];
+const go=n=>{st.step=n;for(let k=1;k<=4;k++)$('s'+k).classList.toggle('on',k===n);bars.forEach((b,k)=>b.classList.toggle('on',k<Math.min(n,3)));
+  $('stepLbl').textContent=n<4?`Step ${n} of 3`:'Done';$('back').hidden=!(n===2||n===3);
+  const f=document.querySelector('#s'+n+' h1,#s'+n+' h2');if(f&&n>1){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}
+  if(n>1)window.scrollTo({top:0,behavior:'smooth'})};
+$('o1').onclick=e=>{const b=e.target.closest('.op');if(!b)return;st.c=CH[+b.dataset.n];[...$('o1').children].forEach(x=>x.classList.toggle('sel',x===b));go(2)};
+$('o2').onclick=e=>{const b=e.target.closest('.op');if(!b)return;st.w=WHO[+b.dataset.n];[...$('o2').children].forEach(x=>x.classList.toggle('sel',x===b));fill();go(3);setTimeout(()=>$('email').focus({preventScroll:true}),350)};
+$('back').onclick=()=>go(st.step-1);
+const fill=()=>{const c=st.c,p=c.p==='SEARCH'?SEARCH:c.p,blank=st.w.k==='fund'?c.fd:c.op;
+  $('blank').textContent=blank;$('blank2').textContent=blank;
+  const pr=$('proof');pr.replaceChildren();
+  const l=document.createElement('div');l.className='lbl';l.textContent='How we’ve solved this';
+  const b=document.createElement('b');b.textContent=p[0];
+  const cp=document.createElement('p');cp.className='cap';cp.textContent=p[1];
+  const ul=document.createElement('ul');p[2].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  pr.append(l,b,cp,ul)};
+/* source tracking */
+const q=new URLSearchParams(location.search);
+const src={utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',referrer:document.referrer||'direct'};
+$('leadForm').addEventListener('submit',async e=>{
+  e.preventDefault();const em=$('email'),err=$('err'),btn=$('send');err.textContent='';
+  if(!em.checkValidity()||!em.value.trim()){err.textContent='Please enter a valid email address.';em.focus();return}
+  if(e.target.botcheck.checked)return;
+  btn.disabled=true;
+  const data={access_key:'ce5d70ed-7e48-40e3-a53f-97ba937a2532',subject:`New lead: ${st.c.l} · ${st.w.l}`,from_name:'Gradient Strategy Group website',
+    email:em.value.trim(),challenge:st.c.l,who:st.w.l,plan_promised:st.w.k==='fund'?st.c.fd:st.c.op,source:src.utm_source||'(none)',medium:src.utm_medium||'(none)',campaign:src.utm_campaign||'(none)',referrer:src.referrer,page:location.href};
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const d=await r.json();if(!d.success)throw 0;e.target.reset();go(4)}
+  catch(_){err.textContent='Sorry, that didn’t send. Please email us at info@gradientstrategygroup.com.'}
+  finally{btn.disabled=false}
 });
 }
 </script>
