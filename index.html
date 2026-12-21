@@ -320,6 +320,14 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+/* hero cube: hide whenever it would touch the logos, headline or text */
+const cubeFit=()=>{const c=document.querySelector('.hero .cube');if(!c||getComputedStyle(c).display==='none')return;c.style.visibility='hidden';c.style.opacity='';
+  const cr=c.getBoundingClientRect(),pad=24;const hit=[...document.querySelectorAll('.trust img,.trust .lbl,.hero h1,.hero .lede,.hero .ctas>*,.stats')].some(el=>{
+    let rs=[el.getBoundingClientRect()];
+    if(el.tagName==='H1'||el.classList.contains('lede')){rs=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const g=document.createRange();g.selectNodeContents(n);rs.push(...g.getClientRects())}}
+    return rs.some(r=>r.right+pad>cr.left&&r.left-pad<cr.right&&r.bottom+pad>cr.top&&r.top-pad<cr.bottom)});
+  c.style.visibility=hit?'hidden':'visible'};
+addEventListener('load',cubeFit);addEventListener('resize',cubeFit);document.fonts&&document.fonts.ready.then(cubeFit);setTimeout(cubeFit,1200);
 /* logos: equal visual weight */
 const fitLogos=()=>{const A=innerWidth<760?1500:2400;document.querySelectorAll('.trust img').forEach(im=>{const go=()=>{const r=im.naturalWidth/im.naturalHeight||3;let h=Math.sqrt(A/r);h=Math.max(18,Math.min(h,44));im.style.height=h+'px';im.style.maxWidth='none'};im.complete?go():im.addEventListener('load',go,{once:true})})};
 fitLogos();addEventListener('resize',fitLogos);
