@@ -51,7 +51,10 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 <!-- HERO -->
 <style>
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:var(--navy-deep);color:#fff;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 65% at 78% 42%,rgba(46,56,88,.95),transparent 70%)}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:58%;background:url(assets/hero-waves.webp) center/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,23,43,.85) 0%,rgba(19,23,43,0) 35%),radial-gradient(60% 70% at 75% 40%,rgba(46,56,88,.25),transparent 70%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@media(max-width:760px){.hero::before{width:100%;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}}
 .hero .cube{position:absolute;right:clamp(16px,6vw,110px);top:33%;width:min(23vw,34vh,370px);transform:translateY(-50%);opacity:.95}
 .hero .wrap{position:relative;width:100%;padding-top:140px;padding-bottom:0}
 .trust{display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px;margin-bottom:44px}
@@ -83,8 +86,8 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
     <div class="ctas f" style="animation-delay:.6s"><a class="btn lt" href="/contact">Book a call</a></div>
     <div class="stats f" style="animation-delay:.8s">
       <div><b data-count="75" data-pre="$" data-suf="M+">$75M+</b><i class="lbl">Revenue created</i></div>
-      <div><b>3–4x</b><i class="lbl">Average ROAS</i></div>
-      <div><b data-count="5" data-suf="B+">5B+</b><i class="lbl">Views generated</i></div>
+      <div><b>3–4x</b><i class="lbl">Average return on ad spend</i></div>
+      <div><b data-count="10" data-suf="B+">10B+</b><i class="lbl">Views generated</i></div>
     </div>
   </div>
 </header>
@@ -136,12 +139,12 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 .fin .ln{fill:none;stroke:var(--sky);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
 .fin .rg{opacity:.35}
 .fin .nd>circle{fill:var(--white);stroke:var(--sky);stroke-width:1.5}
-.fin .nd text{fill:#fff;font:500 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-anchor:middle}
+.fin .nd text{fill:#fff;font:600 17px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-anchor:middle}
 .fin .nd g{stroke:var(--navy);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .fin .nd{opacity:0}
-.fin h2{color:#fff;font-size:clamp(34px,min(5.4vw,8vh),76px);text-align:center;margin-top:6px}
+.fin h2{color:#fff;font-size:clamp(34px,min(5.4vw,8vh),76px);text-align:center;margin-top:20px}
 .fin h2 em{color:var(--sky)}
-.fin p{color:#d4dbe6;max-width:52ch;text-align:center;margin:10px auto 0;font-family:var(--gar);font-size:clamp(16px,1.5vw,21px)}
+.fin p{color:#d4dbe6;max-width:52ch;text-align:center;margin:10px auto 0;font-family:var(--gar);font-size:clamp(18px,1.8vw,24px)}
 .fin .txt{opacity:0}
 </style>
 <section id="story" aria-label="Our view">
@@ -184,10 +187,12 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 .lv .ic{color:var(--navy);margin-bottom:22px}
 .lv svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .lv h3{font-size:27px}
-.lv>p{color:var(--mute);margin:10px 0 26px;flex:1;font-size:15px}
+.lv>ul{color:var(--mute);margin:12px 0 26px;flex:1;font-size:15px;padding-left:18px}
+.lv li{margin:6px 0}
+.lv li::marker{color:var(--gold)}
 .lv .pf{border-left:2px solid var(--gold);padding-left:16px}
-.lv .pf b{display:block;font-family:var(--disp);font-weight:400;font-size:32px;color:var(--navy);line-height:1.1}
-.lv .pf span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.lv .pf b{display:block;font-family:var(--disp);font-weight:400;font-size:40px;color:var(--navy);line-height:1.1}
+.lv .pf span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 @media(max-width:960px){.levers{grid-template-columns:repeat(2,minmax(0,1fr))}.lv:nth-child(3n+1){border-left:1px solid var(--rule);padding-left:32px}.lv:nth-child(2n+1){border-left:0;padding-left:0}}
 @media(max-width:620px){.levers{grid-template-columns:minmax(0,1fr)}.lv{border-left:0!important;padding-left:0!important;padding-right:0}}
 </style>
@@ -217,8 +222,8 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 #work{background:var(--navy);color:#fff;overflow:hidden}
 #work .head h2{color:#fff}#work .head p{color:#c6cfdd}
 .fan{position:relative;height:540px;margin-top:48px}
-.cs{position:absolute;left:50%;top:40px;width:280px;min-height:410px;margin-left:-140px;padding:28px 26px;background:var(--white);color:var(--ink);border-top:3px solid var(--sky2);box-shadow:0 30px 70px rgba(5,8,20,.45);transform-origin:50% 140%;transition:transform 1s cubic-bezier(.2,.75,.2,1),box-shadow .3s;display:flex;flex-direction:column}
-.cs:hover{z-index:20!important;box-shadow:0 40px 90px rgba(5,8,20,.6)}
+.cs{position:absolute;left:50%;top:40px;width:280px;min-height:410px;margin-left:-140px;padding:28px 26px;background:var(--white);color:var(--ink);border-top:3px solid var(--sky2);box-shadow:0 30px 70px rgba(5,8,20,.45);transform-origin:50% 140%;transform:var(--b,none);transition:transform .7s cubic-bezier(.2,.75,.2,1),box-shadow .4s,border-color .4s;display:flex;flex-direction:column;cursor:default}
+@media (hover:hover) and (min-width:821px){.cs:hover{z-index:20!important;transform:var(--b,none) rotate(var(--r,0deg)) translateY(-38px) scale(1.08);box-shadow:0 0 0 1px rgba(217,241,255,.5),0 0 60px rgba(217,241,255,.35),0 50px 100px rgba(5,8,20,.65);border-top-color:var(--gold);transition:transform .45s cubic-bezier(.2,.9,.25,1.15),box-shadow .4s}.cs b{transition:color .3s}.cs:hover b{color:var(--navy-mid)}}
 .cs .lbl{color:var(--gold)}
 .cs h3{font-size:21px;margin:8px 0 auto}
 .cs b{display:block;font-family:var(--disp);font-weight:400;font-size:44px;line-height:1;color:var(--navy);margin:28px 0 6px}
@@ -234,26 +239,23 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 
 <!-- HOW -->
 <style>
-.tabs{display:flex;gap:36px;margin:48px 0 36px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
-.tabs button{font:500 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--navy)}
-.tabs button:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
-.steps{display:grid;gap:40px}
-.steps.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.steps.p4{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.st .n{font-family:var(--disp);font-style:italic;color:var(--gold);font-size:20px}
-.st h3{font-size:26px;margin:4px 0 14px}
-.st ul{margin:0;padding:0 0 0 18px;color:#40465a;font-size:15px}
-.st li{margin:6px 0}
-.st dl{margin:0;font-size:15px}.st dt{margin-top:14px}.st dd{margin:4px 0 0;color:#40465a}
-[hidden]{display:none!important}
-@media(max-width:860px){.steps.p3,.steps.p4{grid-template-columns:minmax(0,1fr)}}
+.lc{margin-top:56px;display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:14px 16px;align-items:stretch}
+.lc .ph{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 14px;background:var(--navy);color:#fff;border-radius:999px;font:600 15px Inter,sans-serif;text-align:center}
+.lc .ph:not(.last)::after{content:"";position:absolute;left:100%;top:50%;width:16px;height:2px;background:var(--gold)}
+.lc .rh{display:flex;align-items:center;font-family:var(--disp);font-size:19px;color:var(--navy);line-height:1.2}
+.lc .c{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 16px;border-radius:14px;background:#fff;border:1px solid var(--rule);box-shadow:0 8px 24px rgba(28,33,58,.07);font-size:15px;color:#33394d;line-height:1.45;transition:transform .3s,box-shadow .3s}
+.lc .c:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,33,58,.12)}
+.lc .c.pr{background:linear-gradient(135deg,#eef6fd,#D9F1FF);font-weight:600;color:var(--navy)}
+.lc .c.dd{min-height:130px}
+.lc .c.kp{font-weight:600;color:var(--navy)}
+.lc .sp{min-height:1px}
+.lc .k{display:none}
+@media(max-width:900px){.lc{grid-template-columns:minmax(0,1fr);gap:0}.lc .sp,.lc .rh{display:none}.lc .stage{border:1px solid var(--rule);border-radius:16px;background:#fff;padding:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(28,33,58,.07)}.lc .ph{margin-bottom:12px}.lc .ph::after{display:none}.lc .c{display:block;text-align:left;border:0;box-shadow:none;padding:10px 12px;margin-top:8px;min-height:0!important}.lc .k{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}}
+@media(min-width:901px){.lc .stage{display:contents}}
 </style>
 <section class="sec" id="how"><div class="wrap">
-  <div class="head"><div class="lbl">How we work</div><h2>Built around your thesis and hold period.</h2><p>We audit the company against the thesis, build the path to the outcome the hold requires, run it, and re-plan when the mandate changes.</p></div>
-  <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true" aria-controls="p1">Our process</button><button role="tab" id="t2" aria-selected="false" aria-controls="p2">Across the fund lifecycle</button></div>
-  <div id="p1" role="tabpanel" class="steps p3"></div>
-  <div id="p2" role="tabpanel" class="steps p4" hidden></div>
+  <div class="head"><div class="lbl">How we work</div><h2>We tailor our work to your fund’s lifecycle.</h2><p>From diligence to exit, the priorities change. So does what we do and how we measure it.</p></div>
+  <div class="lc" id="lc" aria-label="How we work across the fund lifecycle"></div>
 </div></section>
 
 <!-- CTA + FOOTER -->
@@ -281,7 +283,7 @@ footer .cr{grid-column:1/-1;border-top:1px solid var(--rule-d);padding-top:22px;
 <footer><div class="wrap">
   <div><img src="assets/logos/gradient-white-full.png" alt="Gradient Strategy Group"><div>A growth partner for private capital firms and portfolio operators.</div></div>
   <div><h4>Company</h4><a href="#story">Our view</a><a href="#how">How we work</a><a href="#work">Work</a></div>
-  <div><h4>Services</h4><a href="#services">Paid acquisition</a><a href="#services">Creator &amp; UGC</a><a href="#services">SEO &amp; GEO</a><a href="#services">Lifecycle &amp; CRO</a></div>
+  <div><h4>Services</h4><a href="#services">Creator / UGC</a><a href="#services">Paid ads</a><a href="#services">Lead generation</a><a href="#services">Email / SMS</a></div>
   <div><h4>Connect</h4><a href="/contact">Contact us</a><a href="mailto:info@gradientstrategygroup.com">info@gradientstrategygroup.com</a></div>
   <style>
 .ci{grid-column:1/-1;border-top:1px solid rgba(217,241,255,.16);padding:28px 0 4px;margin-top:8px}
@@ -358,7 +360,7 @@ np.forEach(([x,y],k)=>{const [x2,y2]=np[(k+1)%np.length];
   lines+=`<path class="ln" pathLength="1" d="M${x} ${y}L${cx} ${cy}"/>`;
   lines+=`<path class="ln rg" pathLength="1" d="M${x} ${y}L${x2} ${y2}"/>`;});
 $('finLines').innerHTML=lines;
-$('finNodes').innerHTML=np.map(([x,y],k)=>`<g transform="translate(${x} ${y})"><g class="nd"><circle r="34"/><g transform="translate(-12 -12)">${I[NODES[k][1]]}</g><text y="58">${NODES[k][0]}</text></g></g>`).join('');
+$('finNodes').innerHTML=np.map(([x,y],k)=>`<g transform="translate(${x} ${y})"><g class="nd"><circle r="34"/><g transform="translate(-12 -12)">${I[NODES[k][1]]}</g><text y="64">${NODES[k][0]}</text></g></g>`).join('');
 const finLines=[...document.querySelectorAll('#finLines path')],finNodes=[...document.querySelectorAll('.nd')],finCube=$('finCube'),finGlow=$('finGlow');
 
 let cur=0,want=true;
@@ -404,15 +406,16 @@ const loop=()=>{
 requestAnimationFrame(loop);
 
 /* ---------- LEVERS ---------- */
+I['app-window']="<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /> <path d=\"M10 4v4\" /> <path d=\"M2 8h20\" /> <path d=\"M6 4v4\" />";I['square-pen']="<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\" /> <path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\" />";
 const LV=[
- ['megaphone','Paid acquisition','Meta, Google, TikTok and LinkedIn campaigns built around CAC and payback, not vanity metrics.','$66 → $2.34','Cost per lead · DMV-area roofing contractor, 1,180+ leads in 14 days'],
- ['users','Creator & UGC','Creator-led content tested at volume — 20 to 100 new creatives a week — to find what converts.','$0 → $400K/mo','In 2 months · US skincare brand'],
- ['clapperboard','Social & content','Always-on channels that build demand and trust with the buyers who matter.','5× revenue','In 12 months · Middle East commercial shipbuilder'],
- ['chart-line','B2B demand gen','Move acquisition from founder-led selling to a repeatable paid engine, cold ad to signed contract.','+40% ARR','In 90 days · Enterprise AI software company'],
- ['sparkles','SEO, GEO & inbound','Get found on Google and in AI answers, then qualify what comes in before sales picks up.','+25% revenue','In 8 months · Middle East infrastructure firm, inbound rebuilt into a qualified pipeline'],
- ['message-square-text','Lifecycle & CRO','Landing pages, email and SMS that turn traffic into recurring revenue.','$0 → $50K MRR','In 6 months · US digital health company']
+ ['users','Creator / UGC program',['Creators posting about your brand every day','A constant library of proven ad creative to create new demand instead of chasing it'],'10B+','Views generated from Gradient\u2019s partner network'],
+ ['megaphone','Paid ads',['Meta, Google and LinkedIn, tested and scaled','Every dollar tracked to revenue and payback, pushing you ahead of comps'],'$10M+','Total ad spend managed for clients'],
+ ['filter','Lead generation',['Funnels that fill your sales pipeline daily','Buyers qualified before they reach sales, making your product the easy purchase'],'10,000+','Qualified leads generated for clients'],
+ ['mail','Email / SMS marketing',['Automated and proven email and SMS flows','Higher lifetime value and lower churn by driving repeat purchases'],'28%','Of revenue driven by email and SMS flows'],
+ ['app-window','Web optimization',['Pages, offers and checkout rebuilt to convert','More customers from the same traffic, from entry to checkout'],'40M+','Site visitors generated for clients'],
+ ['square-pen','Content creation',['Video, photo and social for every channel','Positions your brand as the category leader, made to outposition competitors'],'20\u2013100','Creatives produced per week for clients']
 ];
-$('levers').innerHTML=LV.map(([i,h,d,b,s])=>`<article class="lv"><div class="ic">${ic(i)}</div><h3>${h}</h3><p>${d}</p><div class="pf"><b>${b}</b><span>${s}</span></div></article>`).join('');
+$('levers').innerHTML=LV.map(([i,h,u,b,s])=>`<article class="lv"><div class="ic">${ic(i)}</div><h3>${h}</h3><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pf"><b>${b}</b><span>${s}</span></div></article>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.lv').forEach((el,k)=>{el.style.transitionDelay=(k%3)*.08+'s';io.observe(el)});
 
@@ -436,18 +439,21 @@ const fan=$('fan');
 fan.innerHTML=CS.map(([s,c,b,l,u])=>`<article class="cs"><span class="lbl">${s}</span><h3>${c}</h3><b>${b}</b><div class="s">${l}</div><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 const cards=[...fan.children];
 const setFan=open=>{const g=Math.min(205,(fan.clientWidth-280)/(cards.length-1));cards.forEach((c,k)=>{const m=k-(cards.length-1)/2;c.style.zIndex=10-Math.round(Math.abs(m)*2);
-  c.style.transform=open?`translateX(${m*g}px) rotate(${m*3.5}deg) translateY(${m*m*7}px)`:`rotate(${m*1.2}deg) translateY(${k*2}px)`})};
+  c.style.setProperty('--b',open?`translateX(${m*g}px) rotate(${m*3.5}deg) translateY(${m*m*7}px)`:`rotate(${m*1.2}deg) translateY(${k*2}px)`);c.style.setProperty('--r',open?`${-m*3.5}deg`:`${-m*1.2}deg`)})};
 setFan(false);
 new IntersectionObserver(es=>es.forEach(e=>setFan(e.isIntersecting)),{threshold:.45}).observe(fan);
 
 /* ---------- HOW WE WORK ---------- */
-const P1=[['Audit',['Current KPIs, channels and unit economics','Competitor benchmarks','Your thesis, hold period and exit plan']],['Custom A-to-B plan',['Target KPIs and expected outcome','Channel mix and sequencing','3–6 month roadmap to get there']],['Execute & re-plan',['Weekly reporting in PE terms','Quarterly re-audit against targets','Updated for add-ons, focus shifts and exit prep']]];
-const P2=[['Pre-acquisition','Validate the thesis and size the upside','Find the key demand drivers and size the marketing-led revenue opportunity','Revenue opportunity, CAC benchmarks'],['First 100 days','Stabilize, cut waste, secure quick wins','Fuel growth where demand is real, and launch the channels that prove it','CAC, ROAS, payback period'],['Value creation','Grow revenue, then expand EBITDA','Scale the creative, paid and retention programs that compound revenue','Revenue growth, EBITDA margin, LTV:CAC'],['Exit prep','Show buyers accelerating growth','A final, concentrated push built to show buyers accelerating growth','Growth rate, retention, attributed revenue']];
-$('p1').innerHTML=P1.map(([h,u],k)=>`<div class="st"><div class="n">${['One','Two','Three'][k]}</div><h3>${h}</h3><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-$('p2').innerHTML=P2.map(([h,a,b,c])=>`<div class="st"><h3>${h}</h3><dl><dt class="lbl">Fund priority</dt><dd>${a}</dd><dt class="lbl">What Gradient does</dt><dd>${b}</dd><dt class="lbl">KPIs we prioritize</dt><dd>${c}</dd></dl></div>`).join('');
-const tabs=[[$('t1'),$('p1')],[$('t2'),$('p2')]];
-const sel=i=>tabs.forEach(([t,p],k)=>{t.setAttribute('aria-selected',k===i);p.hidden=k!==i});
-tabs.forEach(([t],k)=>{t.onclick=()=>sel(k);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+1)%2;sel(n);tabs[n][0].focus()}}});
+const LC=[['Pre-acquisition','Validate the thesis and size the upside','Determine the key demand drivers and size the marketing-led revenue opportunity','Revenue opportunity, CAC benchmarks'],
+ ['First 100 days','Stabilize, cut waste, secure quick wins','Fuel marketing growth in the areas with real demand, and launch the channels that prove it','CAC, ROAS, payback period'],
+ ['Value creation','Grow revenue, then expand EBITDA','Scale the creative, paid and retention programs that compound revenue','Revenue growth, EBITDA margin, LTV:CAC'],
+ ['Exit prep','Show buyers accelerating growth; final value push','A final, concentrated marketing spend push built to show buyers accelerating growth','Growth rate, retention, attributed revenue']];
+{const L=['Fund priority','What Gradient does','KPIs we prioritize'],T=['pr','dd','kp'];
+ /* desktop grid is row-major: header row then 3 rows; mobile stacks per stage via display:contents trick is not possible row-major, so build both */
+ const head='<div class="sp"></div>'+LC.map((r,k)=>`<div class="ph${k===3?' last':''}">${r[0]}</div>`).join('');
+ const rows=L.map((l,i)=>`<div class="rh">${l}</div>`+LC.map(r=>`<div class="c ${T[i]}">${r[i+1]}</div>`).join('')).join('');
+ const mob=LC.map(r=>`<div class="stage">${`<div class="ph">${r[0]}</div>`}${L.map((l,i)=>`<div class="c ${T[i]}"><span class="k">${l}</span>${r[i+1]}</div>`).join('')}</div>`).join('');
+ const lc=$('lc');const draw=()=>{const m=innerWidth<=900;if(lc.dataset.m!==String(m)){lc.dataset.m=m;lc.innerHTML=m?mob:head+rows}};draw();addEventListener('resize',draw);}
 }
 </script>
 </body>
