@@ -7,7 +7,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#1C213A;--navy-mid:#2E3858;--navy-deep:#13172B;--sky:#D9F1FF;--white:#FAFAF8;--ink:#1A1A1A;--mute:#6B6B6B;--gold:#C4A265;--rule:rgba(28,33,58,.14);--disp:'Newsreader',Georgia,serif;--gar:'Newsreader',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -23,6 +23,11 @@ nav .back{margin-left:auto;font-size:12px;font-weight:500;letter-spacing:.14em;t
 
 h1,h2,h3,.stats b,.lv .pf b,.cs b,.proof b,.counter b,.eraTag b{font-weight:300!important;letter-spacing:-.015em;font-optical-sizing:auto}
 h3,.counter b,.eraTag b{font-weight:400!important}
+
+em,i{font-style:normal!important}
+.hero h1{font-weight:600!important;letter-spacing:-.02em}
+.lv .pf b{font-weight:600!important}
+.stats b{font-weight:400!important}
 </style>
 </head>
 <body>
@@ -147,11 +152,11 @@ const CH=[
  {k:'leads',l:'Not enough leads',i:'user-plus',op:'get you more leads',fd:'get your portfolio companies more leads',p:['10,000+','Qualified leads generated for clients',['HVAC company: leads from 22 to 300 a month, cost per lead down from $91 to $40','Roofing contractor: 1,180+ leads in 14 days']]},
  {k:'google',l:'Not showing up on Google',i:'search',op:'get you found on Google',fd:'get your portfolio companies found on Google',p:'SEARCH'},
  {k:'ai',l:'Not showing up in AI search',i:'sparkles',op:'get you found in AI search',fd:'get your portfolio companies found in AI search',p:'SEARCH'},
- {k:'ads',l:'Ads cost too much',i:'circle-dollar-sign',op:'cut your ad costs',fd:'cut ad costs across your portfolio',p:['0.5x → 7.2x','Return on ad spend for an HVAC company',['$10M+ in ad spend managed at a 3–4x average return','Roofing contractor: cost per lead cut from $66 to $2.34']]},
+ {k:'ads',l:'Ads cost too much',i:'circle-dollar-sign',op:'cut your ad costs',fd:'cut ad costs across your portfolio',p:['0.5x → 7.2x','Return on ad spend for an HVAC company',['$10M+ in ad spend managed at a 3-4x average return','Roofing contractor: cost per lead cut from $66 to $2.34']]},
  {k:'replies',l:'No one replies to emails or messages',i:'message-circle-off',op:'get your emails and messages answered',fd:'get your portfolio’s emails and messages answered',p:['23% → 40%','Booking rate for an HVAC company, with plan churn down from 22% to 13%',['28% of client revenue driven by email and SMS flows','Digital health company: $0 → $50K MRR in 6 months']]},
  {k:'social',l:'Social isn’t driving revenue',i:'thumbs-up',op:'turn your social into revenue',fd:'turn your portfolio’s social into revenue',p:['10B+','Views generated for clients',['Skincare brand: $0 → $400K a month in 2 months','Commercial shipbuilder: 5× revenue in 12 months']]},
- {k:'all',l:'All of the above',i:'layers',op:'fix every channel at once',fd:'fix every channel across your portfolio',p:['$75M+','Revenue created for clients',['10B+ views generated','3–4x average return on ad spend']]},
- {k:'unsure',l:'Not sure',i:'circle-help',op:'find where you’re losing growth',fd:'find where your portfolio is losing growth',p:['2–3','Places most companies are losing growth. We’ll find yours.',['$75M+ revenue created for clients','3–4x average return on ad spend']]}
+ {k:'all',l:'All of the above',i:'layers',op:'fix every channel at once',fd:'fix every channel across your portfolio',p:['$75M+','Revenue created for clients',['10B+ views generated','3-4x average return on ad spend']]},
+ {k:'unsure',l:'Not sure',i:'circle-help',op:'find where you’re losing growth',fd:'find where your portfolio is losing growth',p:['2-3','Places most companies are losing growth. We’ll find yours.',['$75M+ revenue created for clients','3-4x average return on ad spend']]}
 ];
 const SEARCH=['+41%','Branded search volume for an HVAC company in 6 months',['Dental clinic: top search result in 6 months, +15% patient volume','Home services company: top local search result, 20% year-over-year growth']];
 const WHO=[{k:'operator',l:'Operating company',i:'building-2'},{k:'fund',l:'PE / VC fund',i:'landmark'},{k:'other',l:'Other',i:'ellipsis'}];

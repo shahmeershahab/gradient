@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter:wght@300;400;500;600&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Inter:wght@300;400;500;600&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#1C213A;--navy-mid:#2E3858;--navy-deep:#13172B;--sky:#D9F1FF;--sky2:#C5E5FF;--white:#FAFAF8;--ink:#1A1A1A;--mute:#6B6B6B;--gold:#C4A265;--rule:rgba(28,33,58,.12);--rule-d:rgba(217,241,255,.16);--disp:'Newsreader',Georgia,serif;--gar:'Newsreader',Georgia,serif;--maxw:1200px}
 *{box-sizing:border-box;min-width:0}
@@ -26,6 +26,11 @@ h1,h2,h3{margin:0;font-family:var(--disp);font-weight:400;line-height:1.12;color
 
 h1,h2,h3,.stats b,.lv .pf b,.cs b,.proof b,.counter b,.eraTag b{font-weight:300!important;letter-spacing:-.015em;font-optical-sizing:auto}
 h3,.counter b,.eraTag b{font-weight:400!important}
+
+em,i{font-style:normal!important}
+.hero h1{font-weight:600!important;letter-spacing:-.02em}
+.lv .pf b{font-weight:600!important}
+.stats b{font-weight:400!important}
 </style>
 </head>
 <body>
@@ -69,15 +74,15 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 .hero .lede{font-family:var(--gar);font-size:clamp(21px,2vw,28px);line-height:1.35;margin:28px 0 34px;max-width:34ch;color:#e6edf6}
 .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
 .hero .tl{color:var(--sky)}
-.stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin:64px 0 48px}
-.stats div{padding:clamp(18px,2.4vw,32px);border:1px solid rgba(217,241,255,.28);background:linear-gradient(160deg,rgba(46,56,88,.55),rgba(19,23,43,.55));backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(217,241,255,.04),0 0 44px rgba(217,241,255,.12),inset 0 0 32px rgba(217,241,255,.05);transition:box-shadow .4s,border-color .4s}
-.stats div:hover{border-color:rgba(217,241,255,.55);box-shadow:0 0 0 1px rgba(217,241,255,.08),0 0 70px rgba(217,241,255,.24),inset 0 0 40px rgba(217,241,255,.08)}
-.stats b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(36px,4.6vw,68px);line-height:1;color:#fff;text-shadow:0 0 28px rgba(217,241,255,.45)}
-.stats i{font-style:normal;display:block;margin-top:10px;color:var(--sky);opacity:.8}
+.stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:64px 0 0;border-top:1px solid rgba(217,241,255,.24)}
+.stats div{padding:30px 28px 40px;border-left:1px solid rgba(217,241,255,.24)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:var(--disp);font-size:clamp(44px,5vw,78px);line-height:1;color:#fff}
+.stats i{display:block;margin-top:14px;color:#cfdaec;font-size:clamp(14px,1.15vw,17px);font-weight:400;letter-spacing:0;text-transform:none}
 .f{opacity:0;transform:translateY(16px);animation:fin 1s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes fin{to{opacity:1;transform:none}}
 @media(max-width:1180px){.hero .cube{display:none}}
-@media(max-width:760px){.hero .cube{display:none}.hero .wrap{padding-top:108px}.stats{gap:8px;margin:40px 0 28px}.stats div{padding:14px 10px}.stats b{font-size:clamp(24px,7.2vw,34px)}.stats i{font-size:9px;letter-spacing:.1em}.trust{gap:14px 22px;margin-bottom:30px}.trust .lbl{flex-basis:100%}}
+@media(max-width:760px){.hero .cube{display:none}.hero .wrap{padding-top:108px}.stats{margin:40px 0 0}.stats div{padding:18px 10px 26px}.stats b{font-size:clamp(28px,8vw,40px)}.stats i{font-size:12px;margin-top:8px}.trust{gap:14px 22px;margin-bottom:30px}.trust .lbl{flex-basis:100%}}
 </style>
 <header class="hero" id="top">
   <img class="cube f" style="animation-delay:.55s" src="assets/logos/cube-white.png" alt="">
@@ -90,7 +95,7 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
     <div class="ctas f" style="animation-delay:.6s"><a class="btn lt" href="/contact">Book a call</a></div>
     <div class="stats f" style="animation-delay:.8s">
       <div><b data-count="75" data-pre="$" data-suf="M+">$75M+</b><i class="lbl">Revenue created</i></div>
-      <div><b>3–4x</b><i class="lbl">Average return on ad spend</i></div>
+      <div><b>3-4x</b><i class="lbl">Average return on ad spend</i></div>
       <div><b data-count="10" data-suf="B+">10B+</b><i class="lbl">Views generated</i></div>
     </div>
   </div>
@@ -210,7 +215,7 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 <!-- CLIENTS -->
 <style>
 .clients{padding:52px 0 60px;background:#fff;border-block:1px solid var(--rule);overflow:hidden}
-.clients .lbl{text-align:center;margin:0 0 32px}
+.clients .lbl{text-align:center;margin:0 0 34px;font-size:clamp(14px,1.3vw,17px);color:var(--navy);letter-spacing:.14em}
 .mq{display:flex;width:max-content}
 .mq .grp{display:flex;align-items:center;flex:none;animation:mq 45s linear infinite;transform:translate3d(0,0,0)}
 .clients:hover .mq .grp{animation-play-state:paused}
@@ -416,7 +421,7 @@ const LV=[
  ['filter','Lead generation',['Funnels that fill your sales pipeline daily','Buyers qualified before they reach sales, making your product the easy purchase'],'10,000+','Qualified leads generated for clients'],
  ['mail','Email / SMS marketing',['Automated and proven email and SMS flows','Higher lifetime value and lower churn by driving repeat purchases'],'28%','Of revenue driven by email and SMS flows'],
  ['app-window','Web optimization',['Pages, offers and checkout rebuilt to convert','More customers from the same traffic, from entry to checkout'],'40M+','Site visitors generated for clients'],
- ['square-pen','Content creation',['Video, photo and social for every channel','Positions your brand as the category leader, made to outposition competitors'],'20\u2013100','Creatives produced per week for clients']
+ ['square-pen','Content creation',['Video, photo and social for every channel','Positions your brand as the category leader, made to outposition competitors'],'20-100','Creatives produced per week for clients']
 ];
 $('levers').innerHTML=LV.map(([i,h,u,b,s])=>`<article class="lv"><div class="ic">${ic(i)}</div><h3>${h}</h3><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pf"><b>${b}</b><span>${s}</span></div></article>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
@@ -431,8 +436,8 @@ fitMq();addEventListener('resize',fitMq);
 
 /* ---------- CASE FAN ---------- */
 const CS=[
- ['Consumer products','US-based skincare brand','$0→$400K','per month in 2 months',['20–100 creatives tested every week','Creator-led UGC and full-funnel copy']],
- ['Industrials','Middle East commercial shipbuilder','5×','revenue growth in 12 months',['Zero to four active social channels','12–15 posts a month around launches']],
+ ['Consumer products','US-based skincare brand','$0→$400K','per month in 2 months',['20-100 creatives tested every week','Creator-led UGC and full-funnel copy']],
+ ['Industrials','Middle East commercial shipbuilder','5×','revenue growth in 12 months',['Zero to four active social channels','12-15 posts a month around launches']],
  ['Home services','DMV-area roofing contractor','+60%','revenue in a 4-month engagement',['1,180+ leads in 14 days','Cost per lead cut from $66 to $2.34']],
  ['Healthcare','US digital health company','$50K MRR','from zero in 6 months',['Paid acquisition from creator-led demand','Lifecycle systems built before scale']],
  ['Technology','Enterprise AI software company','+40% ARR','in 90 days',['Acquisition moved from founder-led to paid','Funnel from cold ad to signed contract']],
