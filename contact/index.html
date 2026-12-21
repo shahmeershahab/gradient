@@ -57,11 +57,14 @@ h1 em,h2 em{color:var(--sky)}
 .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){.ans{grid-template-columns:minmax(0,1fr)}}
 .proof{background:rgba(46,56,88,.45);border:1px solid rgba(217,241,255,.22);border-radius:18px;padding:28px;box-shadow:0 0 50px rgba(217,241,255,.08)}
-.proof .lbl{color:var(--gold)}
+.proof{text-align:center}
+.proof .lbl{color:var(--gold);font-size:16px;letter-spacing:.14em}
+.sbar{margin:0 0 26px;padding:16px 24px;border-radius:14px;background:linear-gradient(90deg,rgba(217,241,255,.16),rgba(217,241,255,.06));border:1px solid rgba(217,241,255,.3);text-align:center;font-family:var(--disp);font-weight:300;font-size:clamp(19px,2vw,26px);line-height:1.3;color:#fff;box-shadow:0 0 40px rgba(217,241,255,.1)}
+.sbar em{color:var(--sky)}
 .proof b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.5vw,68px);line-height:1;margin:14px 0 8px;text-shadow:0 0 28px rgba(217,241,255,.35)}
 .proof .cap{color:#d4dbe6;font-size:15px;margin:0 0 18px}
-.proof ul{margin:0;padding:16px 0 0 18px;border-top:1px solid rgba(217,241,255,.16);color:#c6d0e0;font-size:14px}
-.proof li{margin:6px 0}.proof li::marker{color:var(--gold)}
+.proof ul{margin:0;padding:16px 0 0;list-style:none;border-top:1px solid rgba(217,241,255,.16);color:#c6d0e0;font-size:14px}
+.proof li{margin:10px auto;max-width:34ch}.proof li+li{padding-top:10px;border-top:1px dashed rgba(217,241,255,.14)}
 .ask h2{font-size:clamp(26px,3vw,38px);margin-bottom:22px}
 .ask form{display:flex;flex-wrap:wrap;gap:10px}
 .ask input[type=email]{flex:1 1 240px;min-height:54px;padding:0 18px;font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:2px solid transparent;border-radius:10px}
@@ -93,10 +96,11 @@ h1 em,h2 em{color:var(--sky)}
   </section>
 
   <section class="step" id="s3" aria-labelledby="q3">
+    <div class="sbar">We've solved this before. <em>Let's talk about how we can do it for you.</em></div>
     <div class="ans">
       <div class="proof" id="proof"></div>
       <div class="ask">
-        <h2 id="q3">Where should we send an initial plan to <em id="blank">get you more leads</em>?</h2>
+        <h2 id="q3">Where should we send an initial plan to <em>grow EBITDA and revenue using marketing</em>?</h2>
         <form id="leadForm" novalidate>
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
           <label for="email" style="position:absolute;left:-9999px">Work email</label>
@@ -112,7 +116,7 @@ h1 em,h2 em{color:var(--sky)}
   <section class="step" id="s4" aria-live="polite">
     <div class="done"><div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></div>
       <h2>Got it. Your plan is <em>on its way.</em></h2>
-      <p>We'll get back to you as soon as possible with a full breakdown of how we'd <span id="blank2">get you more leads</span>.</p>
+      <p>We'll get back to you as soon as possible with a full breakdown of how we'd grow your EBITDA and revenue using marketing.</p>
       <a href="/#work">See our work</a></div>
   </section>
 </div></main>
@@ -162,8 +166,7 @@ const go=n=>{st.step=n;for(let k=1;k<=4;k++)$('s'+k).classList.toggle('on',k===n
 $('o1').onclick=e=>{const b=e.target.closest('.op');if(!b)return;st.c=CH[+b.dataset.n];[...$('o1').children].forEach(x=>x.classList.toggle('sel',x===b));go(2)};
 $('o2').onclick=e=>{const b=e.target.closest('.op');if(!b)return;st.w=WHO[+b.dataset.n];[...$('o2').children].forEach(x=>x.classList.toggle('sel',x===b));fill();go(3);setTimeout(()=>$('email').focus({preventScroll:true}),350)};
 $('back').onclick=()=>go(st.step-1);
-const fill=()=>{const c=st.c,p=c.p==='SEARCH'?SEARCH:c.p,blank=st.w.k==='fund'?c.fd:c.op;
-  $('blank').textContent=blank;$('blank2').textContent=blank;
+const fill=()=>{const c=st.c,p=c.p==='SEARCH'?SEARCH:c.p;
   const pr=$('proof');pr.replaceChildren();
   const l=document.createElement('div');l.className='lbl';l.textContent='How we’ve solved this';
   const b=document.createElement('b');b.textContent=p[0];
@@ -179,7 +182,7 @@ $('leadForm').addEventListener('submit',async e=>{
   if(e.target.botcheck.checked)return;
   btn.disabled=true;
   const data={access_key:'ce5d70ed-7e48-40e3-a53f-97ba937a2532',subject:`New lead: ${st.c.l} · ${st.w.l}`,from_name:'Gradient Strategy Group website',
-    email:em.value.trim(),challenge:st.c.l,who:st.w.l,plan_promised:st.w.k==='fund'?st.c.fd:st.c.op,source:src.utm_source||'(none)',medium:src.utm_medium||'(none)',campaign:src.utm_campaign||'(none)',referrer:src.referrer,page:location.href};
+    email:em.value.trim(),challenge:st.c.l,who:st.w.l,source:src.utm_source||'(none)',medium:src.utm_medium||'(none)',campaign:src.utm_campaign||'(none)',referrer:src.referrer,page:location.href};
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const d=await r.json();if(!d.success)throw 0;e.target.reset();go(4)}
   catch(_){err.textContent='Sorry, that didn’t send. Please email us at info@gradientstrategygroup.com.'}
