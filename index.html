@@ -144,16 +144,16 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 .eraTag b{display:block;font-family:var(--disp);font-weight:400;font-size:22px;color:#fff}
 .eraTag span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
 .fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;z-index:4;pointer-events:none;padding:84px 16px 28px}
-.fin svg{width:min(960px,96vw,calc((100svh - 300px)*1.78));height:auto;overflow:visible;flex:none}
+.fin svg{width:min(960px,96vw,calc((100svh - 380px)*1.55));height:auto;overflow:visible;flex:none}
 .fin .ln{fill:none;stroke:var(--sky);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
 .fin .rg{opacity:.35}
 .fin .nd>circle{fill:var(--white);stroke:var(--sky);stroke-width:1.5}
-.fin .nd text{fill:#fff;font:600 17px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-anchor:middle}
+.fin .nd text{fill:#fff;font:500 17px Inter,sans-serif;text-anchor:middle}
 .fin .nd g{stroke:var(--navy);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .fin .nd{opacity:0}
-.fin h2{color:#fff;font-size:clamp(34px,min(5.4vw,8vh),76px);text-align:center;margin-top:20px}
+.fin h2{color:#fff;font-size:clamp(28px,min(3.8vw,6vh),58px);text-align:center;margin:34px auto 0;max-width:24ch;line-height:1.12}
 .fin h2 em{color:var(--sky)}
-.fin p{color:#d4dbe6;max-width:52ch;text-align:center;margin:10px auto 0;font-family:var(--gar);font-size:clamp(18px,1.8vw,24px)}
+.fin p{color:#d4dbe6;max-width:62ch;text-align:center;margin:10px auto 0;font-family:var(--gar);font-size:clamp(18px,1.8vw,24px)}
 .fin .txt{opacity:0}
 </style>
 <section id="story" aria-label="Our view">
@@ -167,13 +167,13 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
     <div class="cap c3" data-r=".53,.65"><div class="lbl">Today</div><h2>Now it changes <em>every week.</em></h2><p>Instagram, TikTok, YouTube, WhatsApp, AI search. New channels arrive faster than any portfolio company can follow.</p></div>
     <div class="cap c4" data-r=".67,.775"><div class="lbl">Meanwhile</div><h2>Private equity still invests <em>like it's 1955.</em></h2><p>Buy well, cut costs, add leverage. Growth is still the lever almost nobody pulls.</p></div>
     <div class="fin" id="fin">
-      <svg viewBox="0 0 1000 560" aria-hidden="true">
+      <svg viewBox="0 -30 1000 645" aria-hidden="true">
         <defs><radialGradient id="glow"><stop offset="0" stop-color="#D9F1FF" stop-opacity=".18"/><stop offset="1" stop-color="#D9F1FF" stop-opacity="0"/></radialGradient></defs>
         <circle cx="500" cy="280" r="230" fill="url(#glow)" id="finGlow" opacity="0"/>
         <g id="finLines"></g><g id="finNodes"></g>
         <image id="finCube" href="assets/logos/cube-white.png" x="430" y="198" width="140" height="164" opacity="0"/>
       </svg>
-      <div class="txt" id="finTxt"><h2>That is <em>Gradient.</em></h2><p>We connect every lever into one growth engine, and report it in revenue and EBITDA.</p></div>
+      <div class="txt" id="finTxt"><h2>Gradient brings your PE or VC&#8209;backed business <em>into the future.</em></h2><p>Marketing and digital growth is the new value&#8209;creation lever. <span style="white-space:nowrap">Capture it.</span></p></div>
     </div>
     <div class="counter" id="counter"><small id="cNum">1950s</small><b id="cName">Newspaper flyers</b></div>
     <div class="eraTag" id="eraTag"><b id="eraName">Media was simple</b><span id="eraYrs">1950s – 1960s</span></div>
@@ -368,7 +368,7 @@ const bg2=$('bg2'),bg3=$('bg3'),old=$('old'),fin=$('fin'),finTxt=$('finTxt'),cou
 const eraName=$('eraName'),eraYrs=$('eraYrs'),eraTag=$('eraTag');
 
 /* finale graph */
-const NODES=[['Website','globe'],['SEO','search'],['GEO','sparkles'],['Social','users'],['Paid media','megaphone'],['Leads','filter'],['CRM','contact'],['Email & SMS','mail']];
+const NODES=[[['Website building','& optimization'],'globe'],[['SEO','optimization'],'search'],[['GEO and','AI search'],'sparkles'],[['Social media','content creation'],'users'],[['Paid media','creative & buying'],'megaphone'],[['Lead generation','funnels'],'filter'],[['CRM setup','& management'],'contact'],[['Email & SMS','marketing'],'mail']];
 const cx=500,cy=280,R1=330,R2=215;
 const np=NODES.map((n,k)=>{const a=-Math.PI/2+k*2*Math.PI/NODES.length;return [cx+Math.cos(a)*R1,cy+Math.sin(a)*R2]});
 let lines='';
@@ -376,7 +376,7 @@ np.forEach(([x,y],k)=>{const [x2,y2]=np[(k+1)%np.length];
   lines+=`<path class="ln" pathLength="1" d="M${x} ${y}L${cx} ${cy}"/>`;
   lines+=`<path class="ln rg" pathLength="1" d="M${x} ${y}L${x2} ${y2}"/>`;});
 $('finLines').innerHTML=lines;
-$('finNodes').innerHTML=np.map(([x,y],k)=>`<g transform="translate(${x} ${y})"><g class="nd"><circle r="34"/><g transform="translate(-12 -12)">${I[NODES[k][1]]}</g><text y="64">${NODES[k][0]}</text></g></g>`).join('');
+$('finNodes').innerHTML=np.map(([x,y],k)=>`<g transform="translate(${x} ${y})"><g class="nd"><circle r="34"/><g transform="translate(-12 -12)">${I[NODES[k][1]]}</g>${k===0?`<text y="-66">${NODES[k][0][0]}</text><text y="-46">${NODES[k][0][1]}</text>`:`<text y="60">${NODES[k][0][0]}</text><text y="80">${NODES[k][0][1]}</text>`}</g></g>`).join('');
 const finLines=[...document.querySelectorAll('#finLines path')],finNodes=[...document.querySelectorAll('.nd')],finCube=$('finCube'),finGlow=$('finGlow');
 
 let cur=0,want=true;
