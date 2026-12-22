@@ -64,7 +64,7 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 .hero>*{position:relative;z-index:1}
 @media(max-width:760px){.hero::before{width:100%;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}}
 .hero .cube{position:absolute;right:clamp(16px,6vw,110px);top:33%;width:min(23vw,34vh,370px);transform:translateY(-50%);opacity:.95}
-.hero .wrap{position:relative;width:100%;padding-top:140px;padding-bottom:0}
+.hero .wrap{position:relative;width:100%;padding-top:140px;padding-bottom:clamp(64px,10vh,120px)}
 .trust{display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px;margin-bottom:44px}
 .trust span{color:var(--sky);opacity:.75}
 .trust img{height:30px;width:auto;max-width:150px;object-fit:contain;filter:brightness(0) invert(1);opacity:.85}
@@ -93,11 +93,7 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
     <h1 class="f" style="animation-delay:.25s">Gradient<em>Strategy Group</em></h1>
     <p class="lede f" style="animation-delay:.45s">Marketing is the biggest untapped opportunity in private capital. We turn it into a value-creation lever.</p>
     <div class="ctas f" style="animation-delay:.6s"><a class="btn lt" href="/contact">Book a call</a></div>
-    <div class="stats f" style="animation-delay:.8s">
-      <div><b data-count="75" data-pre="$" data-suf="M+">$75M+</b><i class="lbl">Revenue created</i></div>
-      <div><b>3-4x</b><i class="lbl">Average return on ad spend</i></div>
-      <div><b data-count="10" data-suf="B+">10B+</b><i class="lbl">Views generated</i></div>
-    </div>
+
   </div>
 </header>
 
@@ -153,6 +149,8 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 .fin .nd{opacity:0}
 .fin h2{color:#fff;font-size:clamp(28px,min(3.8vw,6vh),58px);text-align:center;margin:34px auto 0;max-width:24ch;line-height:1.12}
 .fin h2 em{color:var(--sky)}
+.fin h2{font-weight:600!important;letter-spacing:-.02em}
+.fin p{font-weight:500;color:#e6edf6}
 .fin p{color:#d4dbe6;max-width:62ch;text-align:center;margin:10px auto 0;font-family:var(--gar);font-size:clamp(18px,1.8vw,24px)}
 .fin .txt{opacity:0}
 </style>
@@ -184,6 +182,13 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 <!-- WHAT WE DO -->
 <style>
 .sec{padding:clamp(88px,11vw,140px) 0}
+.what{max-width:1180px}
+.what h2{font-size:clamp(32px,3.6vw,54px);line-height:1.12}
+.what p{font-size:clamp(17px,1.35vw,20px);color:#4a5063;max-width:68ch;margin:24px 0 0}
+.stats.lt{margin:56px 0 0;border-top:1px solid var(--rule)}
+.stats.lt div{border-left-color:var(--rule)}
+.stats.lt b{color:var(--navy)}
+.stats.lt i{color:var(--mute)}
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end}
 .head .lbl{grid-column:1/-1;color:var(--gold)}
 .head h2{font-size:clamp(36px,4.4vw,60px)}
@@ -206,9 +211,15 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 @media(max-width:620px){.levers{grid-template-columns:minmax(0,1fr)}.lv{border-left:0!important;padding-left:0!important;padding-right:0}}
 </style>
 <section class="sec" id="services"><div class="wrap">
-  <div class="head">
-    <h2>Six levers. One team. Measured in revenue and EBITDA.</h2>
-    <p>There is revenue inside your portfolio that the current marketing setup will never reach. We find it, build the channels to capture it, and connect them so each one makes the next work harder.</p></div>
+  <div class="what">
+    <h2>Gradient Strategy Group brings marketing and digital growth to private capital, with results measured in revenue and EBITDA.</h2>
+    <p>We work alongside PE and VC firms and their portfolio companies to grow their digital presence: getting found on Google and in AI search, turning attention into qualified leads, and converting those leads into revenue. Every program is built to lift revenue and EBITDA ahead of exit.</p>
+  </div>
+  <div class="stats lt">
+      <div><b data-count="75" data-pre="$" data-suf="M+">$75M+</b><i class="lbl">Revenue created</i></div>
+      <div><b>3-4x</b><i class="lbl">Average return on ad spend</i></div>
+      <div><b data-count="10" data-suf="B+">10B+</b><i class="lbl">Views generated</i></div>
+    </div>
   <div class="levers" id="levers"></div>
 </div></section>
 
@@ -277,7 +288,8 @@ nav:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}
 .cta p{font-family:var(--gar);font-size:22px;color:#d4dbe6;margin:0 0 28px}
 @media(max-width:860px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--navy-deep);color:#9aa3b8;border-top:1px solid var(--rule-d);padding:56px 0 32px;font-size:14px}
-footer .wrap{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:32px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+footer a{overflow-wrap:anywhere}
 footer img{height:44px;margin-bottom:16px}
 footer h4{margin:0 0 12px;color:#fff;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 footer a{display:block;margin:7px 0}footer a:hover{color:#fff}
@@ -336,11 +348,9 @@ const nav=$('nav');
 const navUp=()=>{const st=document.getElementById('story');nav.classList.toggle('solid',scrollY>st.offsetTop+st.offsetHeight-80)};addEventListener('scroll',navUp,{passive:true});navUp();
 
 /* count-up */
-document.querySelectorAll('[data-count]').forEach(el=>{
-  if(reduce)return;const n=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';const t0=performance.now()+900;
-  const tick=t=>{const k=clamp((t-t0)/1400);el.textContent=pre+Math.round(n*ease(k))+suf;if(k<1)requestAnimationFrame(tick)};
-  el.textContent=pre+'0'+suf;requestAnimationFrame(tick);
-});
+{const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';const t0=performance.now()+150;
+  const tick=t=>{const k=clamp((t-t0)/1400);el.textContent=pre+Math.round(n*ease(k))+suf;if(k<1)requestAnimationFrame(tick)};el.textContent=pre+'0'+suf;requestAnimationFrame(tick)}),{threshold:.6});
+ if(!reduce)document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));}
 
 /* ---------- STORY TUNNEL ---------- */
 const E1=[['flyer','Newspaper flyers','1950s',1,0,1],['typewriter','Typewritten copy','1950s',.9],['billboard','Billboards','1950s',1.3],['rotary-phone','Cold calls','1950s',.9],['newspapers','Print ads','1960s',.85],['yellow-pages','Yellow Pages','1960s',1.05]];
